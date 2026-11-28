@@ -5,7 +5,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const SUBSCRIBE = 'https://bloomandbedgarden.beehiiv.com/subscribe';
 const HEADING = 'Get the weekly garden notes';
-const COPY = 'What to plant this week, in one short email on Saturdays. Free, unsubscribe anytime.';
+const COPY = 'Each Saturday email includes what to plant that week and the month\'s printable checklist. Free, unsubscribe anytime.';
 const pages = [
   'index.html',
   'plan.html',
@@ -14,7 +14,10 @@ const pages = [
   'charts/what-to-plant.html',
   'charts/monthly/december.html',
   'charts/monthly/january.html',
-  'charts/monthly/february.html'
+  'charts/monthly/february.html',
+  'printables/december-checklist.html',
+  'printables/january-checklist.html',
+  'printables/february-checklist.html'
 ];
 
 pages.forEach(function (rel) {
@@ -55,5 +58,23 @@ assert.ok(/form-action 'self'/.test(toml), 'forms still stay on this site');
 
 const css = fs.readFileSync(path.join(root, 'css/site.css'), 'utf8');
 assert.ok(css.includes('.plan-notes-signup'), 'planner signup has compact styling');
+
+function walk(dir, out) {
+  fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
+    if (e.name === '.git' || e.name === 'node_modules') return;
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) walk(full, out);
+    else if (e.name.endsWith('.html')) out.push(full);
+  });
+  return out;
+}
+walk(root, []).forEach(function (f) {
+  const rel = path.relative(root, f).split(path.sep).join('/');
+  const html = fs.readFileSync(f, 'utf8');
+  const footer = html.match(/<nav class="nav" aria-label="Footer">[\s\S]*?<\/nav>/);
+  assert.ok(footer, rel + ' has a footer nav');
+  assert.ok(footer[0].includes('href="' + SUBSCRIBE + '"'), rel + ' footer links to the subscribe page');
+  assert.ok(footer[0].includes('Garden notes'), rel + ' footer names the notes');
+});
 
 console.log('newsletter signup tests passed');

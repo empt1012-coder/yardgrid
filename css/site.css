@@ -410,6 +410,22 @@ button.on { outline: 2px solid var(--green); outline-offset: -1px; background: v
 
 @media print {
   .site-header, .site-footer, .notes-signup, .no-print, .chart-nav, .cal-hint { display: none !important; }
+  .print-banner {
+    display: block;
+    font-size: 0.8rem;
+    color: #333;
+    margin: 0 0 10px;
+  }
+  .printable-checklist .wrap { padding: 0; max-width: none; }
+  .printable-checklist h1 { font-size: 1.35rem; margin: 0 0 8px; }
+  .printable-checklist .lede { font-size: 0.9rem; margin: 0 0 10px; }
+  .printable-checklist h2 { font-size: 1.05rem; margin: 12px 0 6px; }
+  .printable-checklist h3 { font-size: 0.9rem; margin: 8px 0 4px; }
+  .printable-checklist .check-list { columns: 3; font-size: 0.82rem; }
+  .printable-checklist .check-list-tasks { columns: 1; }
+  .printable-checklist .check-list li { padding-bottom: 3px; }
+  .printable-checklist section { break-inside: avoid; }
+  .printable-checklist .source { font-size: 0.72rem; margin-top: 10px; }
   body { background: white; display: block; }
   .wrap { max-width: none; padding: 0; }
   .cal, .season, table, .card { box-shadow: none; }
@@ -686,6 +702,46 @@ button.on { outline: 2px solid var(--green); outline-offset: -1px; background: v
   max-width: 36rem;
 }
 .plan-page .site-footer { margin-top: 24px; }
+
+/* ---------- printable monthly checklists ---------- */
+.print-banner { display: none; }
+.printable-checklist .check-group { margin: 0 0 12px; }
+.printable-checklist .check-group h3 {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 650;
+  margin: 0 0 6px;
+}
+.printable-checklist h3 { margin: 16px 0 8px; }
+.printable-checklist .check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 4px;
+  columns: 2;
+  column-gap: 28px;
+}
+.printable-checklist .check-list-tasks { columns: 1; }
+.printable-checklist .check-list li {
+  break-inside: avoid;
+  position: relative;
+  padding: 0 0 5px 1.45em;
+  margin: 0;
+  line-height: 1.4;
+}
+.printable-checklist .check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.28em;
+  width: 0.8em;
+  height: 0.8em;
+  border: 1px solid var(--ink, #1d2620);
+  border-radius: 2px;
+  background: #fff;
+}
+@media (max-width: 700px) {
+  .printable-checklist .check-list { columns: 1; }
+}
 
 .frost-results { margin: 20px 0 28px; }
 .frost-results h2 { margin-top: 0; }
