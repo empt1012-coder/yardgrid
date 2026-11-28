@@ -409,7 +409,7 @@ button.on { outline: 2px solid var(--green); outline-offset: -1px; background: v
 }
 
 @media print {
-  .site-header, .site-footer, .no-print, .chart-nav, .cal-hint { display: none !important; }
+  .site-header, .site-footer, .notes-signup, .no-print, .chart-nav, .cal-hint { display: none !important; }
   body { background: white; display: block; }
   .wrap { max-width: none; padding: 0; }
   .cal, .season, table, .card { box-shadow: none; }
@@ -587,7 +587,7 @@ button.on { outline: 2px solid var(--green); outline-offset: -1px; background: v
   .camera-panel .row { display: grid; grid-template-columns: 1fr 1fr; }
 }
 @media print {
-  .site-header, .site-footer, .plan-app, .how, .plants-toggle, .camera-box { display: none !important; }
+  .site-header, .site-footer, .notes-signup, .plan-app, .how, .plants-toggle, .camera-box { display: none !important; }
   #printSheet { display: block; padding: 12px; color: black; background: white; }
   #printSheet .print-photo { position: relative; width: 100%; margin: 8px 0 16px; }
   #printSheet .print-photo img { width: 100%; display: block; }
@@ -681,6 +681,11 @@ button.on { outline: 2px solid var(--green); outline-offset: -1px; background: v
 .notes-signup h2, .notes-signup .section-title { margin: 0 0 8px; }
 .notes-signup p { margin: 0 0 14px; max-width: 46ch; }
 .notes-signup p:last-child { margin-bottom: 0; }
+.plan-notes-signup {
+  margin: 12px 10px 0;
+  max-width: 36rem;
+}
+.plan-page .site-footer { margin-top: 24px; }
 
 .frost-results { margin: 20px 0 28px; }
 .frost-results h2 { margin-top: 0; }
