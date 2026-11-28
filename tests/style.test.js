@@ -27,7 +27,7 @@ function pagesMaybe(dir) {
   const full = path.join(root, dir);
   return fs.existsSync(full) ? pages(dir) : [];
 }
-const all = pages('.').concat(pages('guides'), pages('charts'), pagesMaybe('charts/monthly'), pages('zones'), pages('plants'), pages('tools'));
+const all = pages('.').concat(pages('guides'), pages('charts'), pagesMaybe('charts/monthly'), pagesMaybe('printables'), pages('zones'), pages('plants'), pages('tools'));
 all.forEach(function (rel) {
   const s = fs.readFileSync(path.join(root, rel), 'utf8');
   assert.ok(/<link rel="stylesheet" href="[./]*\/?css\/site\.css">/.test(s), rel + ' loads site.css');
