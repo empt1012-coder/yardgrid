@@ -4,13 +4,24 @@ const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 const SUBSCRIBE = 'https://bloomandbedgarden.beehiiv.com/subscribe';
-const pages = ['index.html', 'charts/what-to-plant.html', 'tools/soil-calculator.html'];
+const HEADING = 'Get the weekly garden notes';
+const COPY = 'What to plant this week, in one short email on Saturdays. Free, unsubscribe anytime.';
+const pages = [
+  'index.html',
+  'plan.html',
+  'tools/frost-dates.html',
+  'tools/soil-calculator.html',
+  'charts/what-to-plant.html',
+  'charts/monthly/december.html',
+  'charts/monthly/january.html',
+  'charts/monthly/february.html'
+];
 
 pages.forEach(function (rel) {
   const html = fs.readFileSync(path.join(root, rel), 'utf8');
   assert.ok(html.includes('class="') && /class="[^"]*notes-signup/.test(html), rel + ' has the signup block');
-  assert.ok(html.includes('Seasonal garden notes by email'), rel + ' has the signup heading');
-  assert.ok(html.includes('What to plant now and new free tools, every week or two. Free, unsubscribe anytime.'), rel + ' has the signup copy');
+  assert.ok(html.includes(HEADING), rel + ' has the signup heading');
+  assert.ok(html.includes(COPY), rel + ' has the signup copy');
   assert.ok(!/<iframe\b/i.test(html), rel + ' has no iframe');
   assert.ok(!/beehiiv\.com\/[^"']+\.js|subscribe-form|embed\.beehiiv/i.test(html), rel + ' has no Beehiiv script');
   const signup = html.match(/<section class="[^"]*notes-signup[^"]*"[\s\S]*?<\/section>/);
@@ -25,7 +36,24 @@ pages.forEach(function (rel) {
   assert.ok(footer[0].includes('target="_blank"'), rel + ' footer opens the subscribe page in a new tab');
 });
 
+/* Frost dates: the signup sits right after the result card. */
+const frost = fs.readFileSync(path.join(root, 'tools/frost-dates.html'), 'utf8');
+const frostIdx = frost.indexOf('id="results"');
+const signupIdx = frost.indexOf('notes-signup');
+const proseIdx = frost.indexOf('What these dates mean');
+assert.ok(frostIdx !== -1 && signupIdx > frostIdx && proseIdx > signupIdx, 'frost signup is after the result card');
+
+/* Planner: the signup stays outside the save / keep panel and does not sit in the editing UI. */
+const plan = fs.readFileSync(path.join(root, 'plan.html'), 'utf8');
+const keepBlock = plan.slice(plan.indexOf('id="keepGarden"'), plan.indexOf('id="plantsToggle"'));
+assert.ok(!/notes-signup|beehiiv\.com\/subscribe/.test(keepBlock), 'planner signup is not inside the save panel');
+assert.ok(plan.indexOf('plan-app') < plan.indexOf('plan-notes-signup'), 'planner signup is below the editor');
+assert.ok(plan.indexOf('id="printSheet"') < plan.indexOf('plan-notes-signup'), 'planner signup is after the print sheet');
+
 const toml = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8');
 assert.ok(/form-action 'self'/.test(toml), 'forms still stay on this site');
+
+const css = fs.readFileSync(path.join(root, 'css/site.css'), 'utf8');
+assert.ok(css.includes('.plan-notes-signup'), 'planner signup has compact styling');
 
 console.log('newsletter signup tests passed');
