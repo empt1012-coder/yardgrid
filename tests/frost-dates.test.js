@@ -36,16 +36,17 @@ assert.strictEqual(charts.frostSpan('0118', '0115').firstTag, 'the next winter')
 assert.strictEqual(charts.seasonDays('0000', '1120'), null);
 
 const html = fs.readFileSync(path.join(root, 'tools/frost-dates.html'), 'utf8');
-assert.ok(html.includes('<title>Frost dates by ZIP code · Bloom &amp; Bed Garden</title>'));
+assert.ok(html.includes('<title>Last frost date by ZIP code · Bloom &amp; Bed Garden</title>'));
 const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
-assert.ok(/frost dates by ZIP code/i.test(desc), 'meta targets frost dates by ZIP code');
+assert.ok(/last frost dates by ZIP code/i.test(desc), 'meta targets last frost dates by ZIP code');
 assert.ok(desc.length <= 160, 'meta stays near 155 characters: ' + desc.length);
-assert.ok(html.includes('<h1>Frost dates by ZIP code</h1>'));
+assert.ok(html.includes('<h1>Last frost date by ZIP code</h1>'));
 assert.ok(html.includes('50% probability'), 'explains the 50% probability dates');
 assert.ok(html.includes('not a forecast'), 'says the dates are not a forecast');
 assert.ok(html.includes('href="../charts/what-to-plant.html"'), 'links to what-to-plant');
 assert.ok(html.includes('href="../charts/planting-calendar.html"'), 'links to the planting calendar');
 assert.ok(html.includes('href="../plan.html"'), 'links to the planner');
+assert.ok(html.includes('Plan this bed'), 'has a Plan this bed link');
 assert.ok(html.includes('data/charts/lookup.js') && html.includes('js/charts.js'), 'uses the NOAA lookup');
 assert.ok(html.includes('ncei.noaa.gov'), 'cites NOAA');
 assert.ok(!/plus\.html/i.test(html.split('<footer')[0]), 'tool copy does not pitch Plus');
