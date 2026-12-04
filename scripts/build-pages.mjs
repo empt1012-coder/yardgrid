@@ -442,23 +442,31 @@ ${rows}
   return { path: urlPath, file: 'zones/index.html', html: shell({ urlPath, title, description, body, jsonld: article(urlPath, title, description) }) };
 }
 
+function plantTitle(p) {
+  if (p.id === 'cucumber') return 'When to plant cucumbers, 1 per square foot';
+  if (p.id === 'basil') return '4 basil plants per square foot';
+  if (p.id === 'garlic') return 'Garlic spacing: 9 cloves per square foot';
+  return p.name + ' spacing: ' + countText(p);
+}
 function plantDescription(p, daysWord) {
   const shortRel = (pair, frost) => relText(pair, frost).replace(/the average /g, '');
   const parts = [];
-  if (p.indoor) parts.push('start indoors ' + shortRel(p.indoor));
-  if (p.transplant) parts.push('set out ' + shortRel(p.transplant));
-  if (p.direct) parts.push('direct sow ' + shortRel(p.direct));
-  if (p.fallDirect) parts.push('plant cloves ' + shortRel(p.fallDirect, 'the first frost'));
+  if (p.indoor) parts.push('Start indoors ' + shortRel(p.indoor));
+  if (p.transplant) parts.push('Set out ' + shortRel(p.transplant));
+  if (p.direct) parts.push('Direct sow ' + shortRel(p.direct));
+  if (p.fallDirect) parts.push('Plant cloves ' + shortRel(p.fallDirect, 'the first frost'));
   const close = ' From extension guides.';
-  const head = p.name + ': ' + countText(p) + ', ' + daysWord + '.';
-  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const head = p.name + ' spacing is ' + countText(p) + '.';
+  const days = ' About ' + daysWord + ' to harvest.';
   if (parts.length) {
-    const all = head + ' ' + cap(parts.join('; ')) + '.' + close;
+    const all = head + ' ' + parts.join('; ') + '.' + days + close;
     if (all.length <= 155) return all;
-    const first = head + ' ' + cap(parts[0]) + '.' + close;
+    const first = head + ' ' + parts[0] + '.' + days + close;
     if (first.length <= 155) return first;
+    const nodays = head + ' ' + parts[0] + '.' + close;
+    if (nodays.length <= 155) return nodays;
   }
-  const bare = head + close;
+  const bare = head + days + close;
   return bare.length <= 155 ? bare : head;
 }
 export { plantDescription };
@@ -468,7 +476,7 @@ function plantPage(data, p, stats) {
   const { logic } = data;
   const urlPath = '/plants/' + p.id + '.html';
   const lower = p.name.toLowerCase();
-  const title = p.name + ': spacing, plants per square foot, and when to plant';
+  const title = plantTitle(p);
   const timing = [];
   if (p.indoor) timing.push('start indoors ' + relText(p.indoor));
   if (p.transplant) timing.push('set out ' + relText(p.transplant));
@@ -529,7 +537,7 @@ ${zoneRows}
 ${fallRows}
       </tbody>
     </table>` : `    <p>No frost-offset dates are shown for ${esc(lower)}, because the sources used here do not give one.</p>`}
-    <p><a class="btn" href="/plan.html?plant=${encodeURIComponent(p.id)}">Place ${esc(lower)} in the planner</a> <a class="btn secondary" href="/plants/">All plants</a></p>
+    <p><a class="btn" href="/plan.html?plant=${encodeURIComponent(p.id)}">Plan this bed</a> <a class="btn secondary" href="/plants/">All plants</a></p>
     <p class="muted">See <a href="/guides/spacing.html">square-foot spacing</a> for how a count per square is worked out.</p>
     <h2>Sources</h2>
     <ul class="source">

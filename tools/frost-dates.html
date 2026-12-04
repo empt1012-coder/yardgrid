@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="5aUDvTAJZvLllM0J9P71zy-qEro_l_k9VWzHumEw2vs" />
-  <title>Frost dates by ZIP code · Bloom &amp; Bed Garden</title>
-  <meta name="description" content="Look up frost dates by ZIP code: the average last spring and first fall 32°F dates, plus growing-season length, from NOAA 1991–2020 normals.">
+  <title>Last frost date by ZIP code · Bloom &amp; Bed Garden</title>
+  <meta name="description" content="Find last frost dates by ZIP code from NOAA 1991–2020 32°F averages, plus first fall frost and season length. Use the average to plan 2026 planting.">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/site.css">
   <link rel="canonical" href="https://bloomandbedgarden.com/tools/frost-dates.html">
@@ -25,13 +25,14 @@
     </nav>
   </header>
   <main class="wrap">
-    <h1>Frost dates by ZIP code</h1>
-    <p class="lede">Enter a US ZIP code to see the average last spring and first fall 32°F dates, and how many days sit between them.</p>
+    <h1>Last frost date by ZIP code</h1>
+    <p class="lede">Enter a US ZIP code to get the average last spring frost date, the first fall 32°F date, and the days between them. The figures are NOAA 1991–2020 normals, not a forecast for 2026.</p>
 
     <form class="row" id="frostForm">
       <label>ZIP code <input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="10001" required></label>
       <button type="submit" class="btn" id="lookup">Look up ZIP</button>
     </form>
+    <p><a class="btn secondary" href="../plan.html">Plan this bed</a></p>
     <p id="status" class="note"></p>
 
     <div class="card frost-results" id="results" hidden>
@@ -44,7 +45,7 @@
       <p class="frost-actions">
         <a class="btn" id="weekLink" href="../charts/what-to-plant.html">What to plant this week</a>
         <a class="btn secondary" id="calLink" href="../charts/planting-calendar.html">Planting calendar</a>
-        <a class="btn secondary" id="planLink" href="../plan.html">Open the planner</a>
+        <a class="btn secondary" id="planLink" href="../plan.html">Plan this bed</a>
       </p>
     </div>
 
