@@ -216,6 +216,11 @@ td a { font-weight: 550; }
 .source { font-size: 0.9rem; }
 ul.source { padding-left: 1.2em; }
 
+/* Seed line: stays hidden until a shop URL is set in js/affiliate-config.js. */
+.seed-line[hidden] { display: none; }
+.seed-line { margin: 1em 0; }
+
+
 /* ---------- Plus page ---------- */
 .plus-page { max-width: 940px; }
 .plan-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 24px; align-items: stretch; }

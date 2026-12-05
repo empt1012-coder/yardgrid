@@ -42,7 +42,8 @@ pages.forEach(function (f) {
   (s.match(/<img\b[^>]*>/g) || []).forEach(function (img) { assert.ok(/\salt="/.test(img), rel + ' img has alt: ' + img.slice(0, 60)); });
   assert.ok(!/href="#"/.test(s), rel + ' has no empty # links');
   assert.ok(!/example\.com/.test(s), rel + ' has no placeholder email');
-  assert.ok(!/affiliate/i.test(s), rel + ' has no affiliate links');
+  /* Live partner shop URLs belong in js/affiliate-config.js, not in static HTML. */
+  assert.ok(!/awin1\.com|shareasale\.com|amazon\.com\/.*[?&]tag=/i.test(s), rel + ' has no hard-coded shop tracking links');
   assert.ok(!/href="http:\/\//.test(s), rel + ' links use https');
   const re = /(?:href|src|action)="([^"]*)"/g;
   let m;
@@ -64,7 +65,9 @@ const about = fs.readFileSync(path.join(root, 'about.html'), 'utf8');
 assert.ok(!/prototype|There is no account/i.test(about), 'about page matches the live site');
 
 const planner = fs.readFileSync(path.join(root, 'js/planner.js'), 'utf8');
-assert.ok(!/affiliate-placeholder|Buy seeds<\/a>/.test(planner), 'no Buy seeds link in the shopping list');
+assert.ok(!/affiliate-placeholder/.test(planner), 'old shopping placeholder is gone');
+assert.ok(/Buy seeds/.test(planner), 'shopping list can offer Buy seeds when a URL is set');
+assert.ok(/seedLinkHtml\(url, 'Buy seeds'\)/.test(planner), 'Buy seeds links come from the seed helper');
 assert.ok((planner.match(/cleanGarden\(/g) || []).length >= 5, 'every garden load is cleaned');
 const account = fs.readFileSync(path.join(root, 'js/account.js'), 'utf8');
 assert.ok(account.includes("$('plusMonthly').hidden = !!isPlus"), 'members do not see buy buttons in the planner');
