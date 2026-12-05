@@ -1,4 +1,4 @@
-/* Seed shop config: links stay hidden until a URL is set, and use sponsored attrs. */
+/* Seed shop config: Seeds Now tracking URLs, sponsored attrs, hide when unset. */
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -18,30 +18,53 @@ function load() {
 const ctx = load();
 const api = ctx.BloomAffiliateApi;
 const cfg = ctx.BloomAffiliate;
+const RFSN = 'rfsn=9446175.15dcdb';
 
 assert.ok(cfg, 'config is loaded');
-assert.strictEqual(cfg.defaultUrl, '', 'defaultUrl starts empty');
-assert.strictEqual(cfg.plants.cucumber, '', 'cucumber URL starts empty');
-assert.strictEqual(api.urlFor('cucumber'), '', 'urlFor is empty when unset');
-assert.strictEqual(api.urlFor('bean'), '', 'bush bean URL is empty when unset');
-assert.strictEqual(api.lineHtml('cucumber'), '', 'Seeds line is empty when unset');
+assert.ok(cfg.defaultUrl.indexOf('https://www.seedsnow.com/?') === 0, 'defaultUrl is the Seeds Now home tracking link');
+assert.ok(cfg.defaultUrl.includes(RFSN), 'defaultUrl has the Refersion rfsn parameter');
+
+const expected = {
+  cucumber: '/collections/shop-cucumber-seeds',
+  bean: '/collections/grow-your-own-bush-beans',
+  basil: '/collections/basil-seeds',
+  garlic: '/collections/all-garlic-bulbs',
+  carrot: '/collections/shop-carrot-seeds'
+};
+Object.keys(expected).forEach(function (id) {
+  const url = api.urlFor(id);
+  assert.ok(url.indexOf('https://www.seedsnow.com' + expected[id] + '?') === 0, id + ' points at its collection');
+  assert.ok(url.includes(RFSN), id + ' has the rfsn parameter');
+  assert.strictEqual(url, cfg.plants[id], id + ' is used as a specific URL, not only the default');
+});
+
 assert.ok(cfg.disclosureText.includes('We may earn a small commission if you buy through this link'));
 assert.ok(cfg.disclosureText.includes("doesn't change the price"));
 assert.ok(cfg.disclosureText.includes('every tool stays free'));
+assert.ok(!/seeds now/i.test(cfg.disclosureText), 'short notice stays generic');
 assert.strictEqual(api.disclosurePath(), '/disclosure.html');
 
-cfg.plants.cucumber = 'https://example-shop.test/cucumber?ref=test';
-assert.strictEqual(api.urlFor('cucumber'), 'https://example-shop.test/cucumber?ref=test');
-assert.strictEqual(api.urlFor('basil'), '', 'other plants stay empty without a default');
+const liveCucumber = cfg.plants.cucumber;
 const html = api.lineHtml('cucumber', 'Shop cucumber seeds');
 assert.ok(html.indexOf('Seeds:') === 0);
 assert.ok(html.includes('target="_blank"'));
 assert.ok(html.includes('rel="sponsored noopener"'));
-assert.ok(html.includes('href="https://example-shop.test/cucumber?ref=test"'));
+assert.ok(html.includes('href="' + api.esc(liveCucumber) + '"'));
 assert.ok(html.includes('Shop cucumber seeds'));
 assert.ok(html.includes('Full disclosure'));
 assert.ok(html.includes('href="/disclosure.html"'));
-assert.ok(!html.includes('http://example-shop'), 'http URLs are not used');
+assert.ok(html.includes(cfg.disclosureText));
+
+const savedDefault = cfg.defaultUrl;
+const savedPlants = Object.assign({}, cfg.plants);
+cfg.defaultUrl = '';
+Object.keys(cfg.plants).forEach(function (k) { cfg.plants[k] = ''; });
+assert.strictEqual(api.urlFor('cucumber'), '', 'urlFor is empty when unset');
+assert.strictEqual(api.lineHtml('cucumber'), '', 'Seeds line is empty when unset');
+
+cfg.plants.cucumber = 'https://example-shop.test/cucumber?ref=test';
+assert.strictEqual(api.urlFor('cucumber'), 'https://example-shop.test/cucumber?ref=test');
+assert.strictEqual(api.urlFor('basil'), '', 'other plants stay empty without a default');
 
 cfg.plants.cucumber = 'http://insecure.test/x';
 assert.strictEqual(api.urlFor('cucumber'), '', 'non-https plant URLs are ignored');
@@ -59,8 +82,12 @@ assert.strictEqual(api.urlFor('garlic'), 'https://ok.test/home');
 const buy = api.seedLinkHtml('https://ok.test/home', 'Buy seeds');
 assert.strictEqual(buy, '<a href="https://ok.test/home" target="_blank" rel="sponsored noopener">Buy seeds</a>');
 
+cfg.defaultUrl = savedDefault;
+cfg.plants = savedPlants;
+
 const disc = fs.readFileSync(path.join(root, 'disclosure.html'), 'utf8');
 assert.ok(disc.includes('We may earn a small commission if you buy through this link'));
+assert.ok(disc.includes('Seeds Now'));
 assert.ok(disc.includes('yardMeta("/disclosure.html")'));
 
 ['cucumber', 'bean', 'basil', 'garlic', 'carrot'].forEach(function (id) {
