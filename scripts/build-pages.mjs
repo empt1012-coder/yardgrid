@@ -286,7 +286,7 @@ function toolsBlock() {
 }
 
 /* ---------- page shell, matching the existing pages ---------- */
-function shell({ urlPath, title, description, body, jsonld, nav }) {
+function shell({ urlPath, title, description, body, jsonld, nav, extraScripts }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -323,12 +323,13 @@ ${toolsBlock()}
       <a href="/plants/">Plants</a>
       <a href="/about.html">About</a>
       <a href="/privacy.html">Privacy</a>
+      <a href="/disclosure.html">Disclosure</a>
       <a href="/terms.html">Terms</a>
       <a href="/contact.html">Contact</a>
       <a href="https://bloomandbedgarden.beehiiv.com/subscribe" target="_blank" rel="noopener">Garden notes</a>
     </nav>
   </footer>
-  <script src="/js/account.js"></script>
+${extraScripts || ''}  <script src="/js/account.js"></script>
 </body>
 </html>
 `;
@@ -522,6 +523,7 @@ function plantPage(data, p, stats) {
 ${factRows}
       </tbody>
     </table>
+    <p class="seed-line" data-seed-plant="${p.id}" hidden></p>
 ${hasSpring ? `    <h2>${esc(p.name)} planting dates by zone</h2>
     <p>Counted from each zone’s median last 32°F date (NOAA 1991–2020). Your ZIP code gives a closer date on the <a href="/charts/planting-calendar.html">planting calendar</a>.</p>
     <table>
@@ -544,7 +546,7 @@ ${fallRows}
 ${srcs}
     </ul>
     <p class="muted source">Sources: extension guides listed above and in <a href="/SOURCES.md">SOURCES.md</a>. Zone frost dates: <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals">NOAA NCEI U.S. Climate Normals 1991–2020</a>. Updated ${UPDATED}.</p>`;
-  return { path: urlPath, html: shell({ urlPath, title, description, body, jsonld: article(urlPath, title, description) }) };
+  return { path: urlPath, html: shell({ urlPath, title, description, body, jsonld: article(urlPath, title, description), extraScripts: '  <script src="/js/affiliate-config.js"></script>\n  <script src="/js/affiliate.js"></script>\n' }) };
 }
 
 function plantsIndex(plants) {

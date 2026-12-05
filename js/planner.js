@@ -554,10 +554,21 @@
     const shop = Logic.shopping(state.plants, byId);
     if (!shop.length) $('shop').innerHTML = '<p class="muted">The list fills in as you place plants.</p>';
     else {
-      /* No seed links yet. A "Buy seeds" column waits until Emilio approves an affiliate program. */
-      $('shop').innerHTML = '<table><thead><tr><th>Plant</th><th>Plants</th></tr></thead><tbody>' + shop.map(function (item) {
-        return '<tr><td>' + esc(item.name) + '<br><span class="muted">' + esc(item.squares) + ' sq</span></td><td>' + esc(item.plants) + '</td></tr>';
-      }).join('') + '</tbody></table><p class="muted">Packet seed counts are not in the extension charts used here, so this list counts plants, not packets.</p>';
+      const seeds = window.BloomAffiliateApi;
+      function seedUrl(id) { return seeds && seeds.urlFor ? seeds.urlFor(id) : ''; }
+      let shown = false;
+      const rows = shop.map(function (item) {
+        const url = seedUrl(item.id);
+        const buy = url ? '<br>' + seeds.seedLinkHtml(url, 'Buy seeds') : '';
+        if (url) shown = true;
+        return '<tr><td>' + esc(item.name) + '<br><span class="muted">' + esc(item.squares) + ' sq</span>' + buy + '</td><td>' + esc(item.plants) + '</td></tr>';
+      });
+      let html = '<table><thead><tr><th>Plant</th><th>Plants</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+      html += '<p class="muted">Packet seed counts are not in the extension charts used here, so this list counts plants, not packets.</p>';
+      if (shown) {
+        html += '<p class="muted">' + esc(seeds.disclosureText()) + ' <a href="' + esc(seeds.disclosurePath()) + '">Full disclosure</a>.</p>';
+      }
+      $('shop').innerHTML = html;
     }
 
     const notes = [];
