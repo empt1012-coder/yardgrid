@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://bloomandbedgarden.com';
-const UPDATED = '2026-11-23';
+const UPDATED = '2026-12-12';
 /* The planner link needs a full date. Use the coming spring. Text on the pages has no year. */
 const YEAR = 2027;
 export const ZONES = ['1a', '1b', '2a', '2b', '3a', '3b', '4a', '4b', '5a', '5b', '6a', '6b', '7a', '7b', '8a', '8b', '9a', '9b', '10a', '10b'];
@@ -193,6 +193,11 @@ export function relText(pair, frost = 'the average last frost') {
   }
   return w(a) + ' weeks before to ' + w(b) + ' weeks after ' + frost;
 }
+function firstSentence(t) {
+  const m = /^(.*?\.)(?:\s|$)/.exec(String(t || '').trim());
+  const x = m ? m[1] : String(t || '').trim();
+  return /[.!?]$/.test(x) ? x : x + '.';
+}
 function countText(p) {
   const sq = p.spanC * p.spanR;
   return sq > 1 ? p.perSq + ' plant per ' + sq + ' squares' : p.perSq + ' per square foot';
@@ -327,6 +332,7 @@ ${toolsBlock()}
       <a href="/terms.html">Terms</a>
       <a href="/contact.html">Contact</a>
       <a href="https://bloomandbedgarden.beehiiv.com/subscribe" target="_blank" rel="noopener">Garden notes</a>
+      <a href="https://www.pinterest.com/bloomandbedgarden/" target="_blank" rel="noopener">Pinterest</a>
     </nav>
   </footer>
 ${extraScripts || ''}  <script src="/js/account.js"></script>
@@ -341,6 +347,11 @@ function article(urlPath, headline, description) {
     author: { '@type': 'Organization', name: 'Bloom & Bed Garden', url: SITE + '/' },
     publisher: { '@type': 'Organization', name: 'Bloom & Bed Garden', url: SITE + '/' }
   };
+}
+function zoneRange(zone) {
+  const n = parseInt(zone, 10), lo = -60 + (n - 1) * 10 + (zone.endsWith('b') ? 5 : 0);
+  const f = (x) => (x < 0 ? '−' + Math.abs(x) : String(x)) + '°F';
+  return 'between ' + f(lo) + ' and ' + f(lo + 5);
 }
 function stateList(states, max) {
   const names = states.slice(0, max).map((s) => s.name);
@@ -366,8 +377,10 @@ function zonePage(data, s, prev, next) {
   const { plants, logic } = data;
   const urlPath = '/zones/zone-' + s.zone + '.html';
   const frostIso = YEAR + '-' + s.last.mmdd.slice(0, 2) + '-' + s.last.mmdd.slice(2);
-  const title = 'Zone ' + s.zone + ' planting calendar and frost dates';
-  const description = 'Zone ' + s.zone + ': median last frost ' + s.last.text + ', median first frost ' + s.first.text + ' (NOAA 1991–2020, ' + s.n + ' stations). Indoor, transplant, and direct-sow dates for 30 plants.';
+  const title = 'Zone ' + s.zone + ': where it is, frost dates, planting calendar';
+  const where = stateList(s.states, 4);
+  const description = 'Zone ' + s.zone + ' includes parts of ' + where + ' and more. Median last frost ' + s.last.text + ', first frost ' + s.first.text + ' (NOAA 1991–2020). Planting dates for 30 plants.';
+  const range = zoneRange(s.zone);
   const dates = (p) => plantDates(logic, frostIso, p);
   const tomato = plants.find((p) => p.id === 'tomato');
   const peaish = plants.filter((p) => p.direct && p.direct[0] === -28);
@@ -394,6 +407,8 @@ function zonePage(data, s, prev, next) {
   }).join('\n');
   const body = `    <h1>${esc(title)}</h1>
     <p class="lede">Zone ${s.zone} median last frost: <strong>${s.last.text}</strong>${s.last.tag}. Median first frost: <strong>${s.first.text}</strong>${s.first.tag}.</p>
+    <h2>Where is zone ${s.zone}?</h2>
+    <p>Zone ${s.zone} is a USDA hardiness band for places where the average coldest winter night is ${range}. It includes parts of ${esc(stateList(s.states, 6))}, the states with the most NOAA stations matched to this zone on the 2023 USDA map. Treat that as a guide, not a border. For your own address, <a href="/tools/frost-dates.html">look up your frost dates by ZIP code</a>.</p>
     <p>${esc(summary)}</p>
     <p class="muted">A zone is a winter-low band from the USDA map, not a frost date. These medians are calculated here from NOAA station normals for stations matched to zone ${s.zone} in ${s.region === 'alaska' ? 'Alaska' : 'the contiguous United States'}. NOAA does not publish one frost date per zone. ${s.zipsWithFrost} of ${s.zips} zone ${s.zone} ZIP codes (${pct}%) have a NOAA station with both 32°F dates within 80 km. Your own ZIP gives a closer date:</p>
 ${zipBox()}
@@ -447,9 +462,22 @@ function plantTitle(p) {
   if (p.id === 'cucumber') return 'When to plant cucumbers, 1 per square foot';
   if (p.id === 'basil') return '4 basil plants per square foot';
   if (p.id === 'garlic') return 'Garlic spacing: 9 cloves per square foot';
+  if (p.id === 'pea') return 'How many pea plants per square foot? ' + p.perSq;
+  if (p.id === 'lettuce') return 'Lettuce spacing in square foot gardening: ' + p.perSq + ' per square';
+  if (p.id === 'bean') return 'Bush bean spacing: ' + p.perSq + ' per square foot, 4 in apart';
+  if (p.id === 'leek') return 'Leek spacing: ' + p.perSq + ' per square foot, 6 in apart';
   return p.name + ' spacing: ' + countText(p);
 }
+const DESC = {
+  pea: 'How many pea plants per square foot? 8 along a trellis (UF/IFAS), or about 4 at 6 in apart (CSU). Direct sow 2–4 weeks before last frost. 65 days.',
+  cucumber: 'Plant cucumbers around your average last frost. Spacing is 1 per square foot (UF/IFAS), or about 4 per square on a trellis (CSU). About 55 days to harvest.',
+  lettuce: 'Leaf lettuce spacing for square foot gardening: 4 per square foot, 6 in apart. Direct sow 2–4 weeks before last frost. About 60 days to harvest.',
+  garlic: 'Garlic spacing: 9 cloves per square foot, 4 in apart (SDSU); UF/IFAS lists 4. Plant cloves 1–2 weeks after the first frost. 180–210 days to harvest.',
+  leek: 'Leek spacing: 4 per square foot, 6 in apart (CSU lists 4–6 in). Start indoors 6–8 weeks before last frost. About 120 days to harvest.',
+  bean: 'Bush bean spacing: 9 per square foot, 4 in apart (SDSU and UF/IFAS). Direct sow around last frost. About 60 days to harvest.'
+};
 function plantDescription(p, daysWord) {
+  if (DESC[p.id]) { if (!DESC[p.id].includes(String(p.perSq))) throw new Error('DESC out of date for ' + p.id); return DESC[p.id]; }
   const shortRel = (pair, frost) => relText(pair, frost).replace(/the average /g, '');
   const parts = [];
   if (p.indoor) parts.push('Start indoors ' + shortRel(p.indoor));
@@ -518,6 +546,7 @@ function plantPage(data, p, stats) {
   const srcs = plantSources(p).map((k) => `      <li>${esc(SRC[k][0])} <a href="${SRC[k][1]}">${esc(SRC[k][1].replace(/^https:\/\//, '').split('/')[0])}</a></li>`).join('\n');
   const body = `    <h1>${esc(title)}</h1>
     <p class="lede">${answer}</p>
+    <p>In a square-foot bed: ${esc(firstSentence(p.gridNote))} Compare other crops on the <a href="/charts/square-foot-spacing.html">spacing chart</a>, find your frost date by <a href="/tools/frost-dates.html">ZIP code</a>, or <a href="/plan.html?plant=${encodeURIComponent(p.id)}">plan this bed</a>.</p>
     <table>
       <tbody>
 ${factRows}
