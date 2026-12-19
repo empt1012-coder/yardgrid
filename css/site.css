@@ -707,6 +707,7 @@ button.on { outline: 2px solid var(--green); outline-offset: -1px; background: v
   max-width: 36rem;
 }
 .plan-page .site-footer { margin-top: 24px; }
+.plan-soil-link { margin: 10px 10px 0; max-width: 36rem; font-size: 0.92rem; }
 
 /* ---------- printable monthly checklists ---------- */
 .print-banner { display: none; }

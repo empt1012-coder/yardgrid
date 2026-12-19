@@ -119,3 +119,25 @@ assert.ok(html.includes('32 cubic feet'));
 assert.ok(html.includes('1.19 cubic yards'));
 
 console.log('soil tests passed');
+
+/* Soil calculator page: SEO copy, reference tables, and FAQ structured data (Dec 19, 2026). */
+(function () {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'tools', 'soil-calculator.html'), 'utf8');
+  assert.ok(html.includes('<title>Soil calculator for raised beds'), 'soil page title leads with soil calculator for raised beds');
+  assert.ok(html.includes('<h1>Soil calculator for raised beds</h1>'), 'soil page h1');
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.strictEqual(blocks.length, 1, 'soil page has one JSON-LD block');
+  const ld = JSON.parse(blocks[0][1]);
+  const faq = ld['@graph'].find(function (n) { return n['@type'] === 'FAQPage'; });
+  assert.ok(faq && faq.mainEntity.length >= 3, 'FAQPage present');
+  faq.mainEntity.forEach(function (q) {
+    assert.ok(html.includes('<h3>' + q.name + '</h3>'), 'FAQ question is visible: ' + q.name);
+    assert.ok(html.includes('<p>' + q.acceptedAnswer.text + '</p>'), 'FAQ answer is visible: ' + q.name);
+  });
+  assert.ok(ld['@graph'].some(function (n) { return n['@type'] === 'WebApplication'; }), 'WebApplication present');
+  [['plan.html', 'tools/soil-calculator.html'], ['guides/spacing.html', '../tools/soil-calculator.html'],
+   ['charts/monthly/january.html', '../../tools/soil-calculator.html'], ['charts/monthly/february.html', '../../tools/soil-calculator.html']].forEach(function (pair) {
+    const page = fs.readFileSync(path.join(__dirname, '..', pair[0]), 'utf8');
+    assert.ok(page.includes('href="' + pair[1] + '">'), pair[0] + ' links to the soil calculator in context');
+  });
+})();

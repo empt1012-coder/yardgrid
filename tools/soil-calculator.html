@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="5aUDvTAJZvLllM0J9P71zy-qEro_l_k9VWzHumEw2vs" />
-  <title>Raised bed soil calculator · Bloom &amp; Bed Garden</title>
-  <meta name="description" content="Find how much soil a raised bed holds, in cubic feet, cubic yards, and bags. A 4 × 8 foot bed, 12 inches deep, takes 32 cubic feet.">
+  <title>Soil calculator for raised beds: cubic feet, yards, bags · Bloom &amp; Bed Garden</title>
+  <meta name="description" content="Free soil calculator for raised and garden beds. Enter length, width, and depth to get cubic feet, cubic yards, and how many bags of soil to buy.">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/site.css">
   <link rel="canonical" href="https://bloomandbedgarden.com/tools/soil-calculator.html">
   <script src="../js/config.js"></script>
   <script>yardMeta("/tools/soil-calculator.html");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Soil calculator for raised beds","url":"https://bloomandbedgarden.com/tools/soil-calculator.html","description":"Free calculator that turns raised bed or garden bed size into cubic feet, cubic yards, and bag counts of soil.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Bloom & Bed Garden","url":"https://bloomandbedgarden.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate how much soil a raised bed needs?","acceptedAnswer":{"@type":"Answer","text":"Multiply the inside length by the inside width by the depth, with all three in the same unit. If you measured in inches, divide the result by 1,728 to get cubic feet. A 4 × 8 foot bed filled 12 inches deep is 4 × 8 × 1 = 32 cubic feet."}},{"@type":"Question","name":"How many bags of soil do I need for a 4 × 8 raised bed?","acceptedAnswer":{"@type":"Answer","text":"A 4 × 8 foot bed filled 12 inches deep holds 32 cubic feet. That is 32 bags of 1 cubic foot, 22 bags of 1.5 cubic feet, 16 bags of 2 cubic feet, or 13 bags of 2.5 cubic feet, rounded up."}},{"@type":"Question","name":"How many cubic feet are in a cubic yard of soil?","acceptedAnswer":{"@type":"Answer","text":"One cubic yard is 27 cubic feet. To turn cubic feet into cubic yards, divide by 27, so 32 cubic feet is about 1.19 cubic yards."}},{"@type":"Question","name":"Should I buy bagged or bulk soil for a raised bed?","acceptedAnswer":{"@type":"Answer","text":"University of Minnesota Extension says buying in bulk by the cubic yard is generally much cheaper than buying individual bags, which matters once you get near a cubic yard or more. For one small bed, bags are often simpler to carry."}},{"@type":"Question","name":"Does this calculator work for round beds?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Round and enter the diameter and depth. For example, a round bed 4 feet across and 12 inches deep holds about 12.6 cubic feet. You can also add several bed sizes and get one combined total."}}]}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -25,8 +26,8 @@
     </nav>
   </header>
   <main class="wrap">
-    <h1>Raised bed soil calculator</h1>
-    <p class="lede">Enter the inside length, width, and depth of your beds. The totals are cubic feet, cubic yards, and how many common bags that fills.</p>
+    <h1>Soil calculator for raised beds</h1>
+    <p class="lede">Enter the inside length, width, and depth of your raised or garden beds. This free soil calculator shows how much soil you need in cubic feet and cubic yards, and how many bags of each common size that fills.</p>
 
     <div id="beds" class="soil-beds"></div>
     <p class="soil-actions"><button type="button" class="btn secondary" id="addBed">Add another bed size</button></p>
@@ -63,12 +64,61 @@
     </div>
 
     <section class="prose">
+      <h2>Soil for common raised bed sizes</h2>
+      <p>These amounts come from the same math as the calculator: inside length × width × depth. Bag counts are rounded up.</p>
+      <table>
+        <thead>
+          <tr><th>Bed size</th><th>Depth</th><th>Cubic feet</th><th>Cubic yards</th><th>1 cu ft bags</th><th>1.5 cu ft bags</th><th>2 cu ft bags</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">2 × 2 ft</th><td>6 in</td><td>2</td><td>0.07</td><td>2</td><td>2</td><td>1</td></tr>
+          <tr><th scope="row">2 × 2 ft</th><td>12 in</td><td>4</td><td>0.15</td><td>4</td><td>3</td><td>2</td></tr>
+          <tr><th scope="row">2 × 4 ft</th><td>6 in</td><td>4</td><td>0.15</td><td>4</td><td>3</td><td>2</td></tr>
+          <tr><th scope="row">2 × 4 ft</th><td>12 in</td><td>8</td><td>0.30</td><td>8</td><td>6</td><td>4</td></tr>
+          <tr><th scope="row">3 × 6 ft</th><td>12 in</td><td>18</td><td>0.67</td><td>18</td><td>12</td><td>9</td></tr>
+          <tr><th scope="row">4 × 4 ft</th><td>6 in</td><td>8</td><td>0.30</td><td>8</td><td>6</td><td>4</td></tr>
+          <tr><th scope="row">4 × 4 ft</th><td>12 in</td><td>16</td><td>0.59</td><td>16</td><td>11</td><td>8</td></tr>
+          <tr><th scope="row">4 × 8 ft</th><td>6 in</td><td>16</td><td>0.59</td><td>16</td><td>11</td><td>8</td></tr>
+          <tr><th scope="row">4 × 8 ft</th><td>12 in</td><td>32</td><td>1.19</td><td>32</td><td>22</td><td>16</td></tr>
+          <tr><th scope="row">4 × 8 ft</th><td>18 in</td><td>48</td><td>1.78</td><td>48</td><td>32</td><td>24</td></tr>
+          <tr><th scope="row">4 × 12 ft</th><td>12 in</td><td>48</td><td>1.78</td><td>48</td><td>32</td><td>24</td></tr>
+        </tbody>
+      </table>
+      <p>For round beds, a bed 3 feet across holds about 7.1 cubic feet at 12 inches deep and 10.6 cubic feet at 18 inches. A round bed 4 feet across holds about 12.6 cubic feet at 12 inches and 18.9 cubic feet at 18 inches.</p>
+
+      <h2>Cubic feet of soil to cubic yards and bags</h2>
+      <p>If you already know the volume, this table turns cubic feet into cubic yards and bag counts.</p>
+      <table>
+        <thead>
+          <tr><th>Cubic feet</th><th>Cubic yards</th><th>1 cu ft bags</th><th>1.5 cu ft bags</th><th>2 cu ft bags</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>0.04</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><th scope="row">5</th><td>0.19</td><td>5</td><td>4</td><td>3</td></tr>
+          <tr><th scope="row">10</th><td>0.37</td><td>10</td><td>7</td><td>5</td></tr>
+          <tr><th scope="row">27</th><td>1</td><td>27</td><td>18</td><td>14</td></tr>
+          <tr><th scope="row">32</th><td>1.19</td><td>32</td><td>22</td><td>16</td></tr>
+          <tr><th scope="row">54</th><td>2</td><td>54</td><td>36</td><td>27</td></tr>
+        </tbody>
+      </table>
+
       <h2>How much soil a raised bed holds</h2>
       <p>A 4 × 8 foot bed filled 12 inches deep holds 32 cubic feet of soil, or about 1.19 cubic yards. That is 32 bags of 1 cubic foot, 22 bags of 1.5 cubic feet, 16 bags of 2 cubic feet, or 13 bags of 2.5 cubic feet, with the last two counts rounded up.</p>
       <p>Measure the inside of the box, not the outside of the boards, and use the depth you will actually fill. Iowa State University Extension says to multiply the width, length, and height of the side walls. Keep the units the same, then convert to cubic feet if you measured in inches (divide cubic inches by 1,728). Bulk soil is sold by the cubic yard, and one cubic yard is 27 cubic feet.</p>
       <p>Iowa State notes that bagged soil is typically sold in 1, 1.25, or 1.5 cubic foot bags; 2 and 2.5 cubic foot bags are also common. Divide the volume by the bag size and round up so you do not come up short. University of Minnesota Extension says buying in bulk by the cubic yard is generally much cheaper than buying individual bags, which matters once you get near a cubic yard or more.</p>
       <p>For the mix itself, University of Minnesota Extension describes an ideal raised-bed mixture as around one-half to two-thirds topsoil and one-third to one-half plant-based compost, and says potting soil is a poor fit for a raised bed because it dries out too quickly. Iowa State University Extension describes an excellent mix as equal parts topsoil, organic matter (well-rotted manure, compost, or peat), and coarse sand, or about 70% topsoil and 30% compost. The 60 / 30 / 10 split in the calculator is only a common rule of thumb for a topsoil, compost, and aeration blend.</p>
       <p>If you already know the bed size, you can <a href="../plan.html">lay out the plants in the planner</a>. There is also a short guide on <a href="../guides/raised-bed.html">how to plan a raised bed</a>.</p>
+      <h2>Soil calculator questions</h2>
+      <h3>How do I calculate how much soil a raised bed needs?</h3>
+      <p>Multiply the inside length by the inside width by the depth, with all three in the same unit. If you measured in inches, divide the result by 1,728 to get cubic feet. A 4 × 8 foot bed filled 12 inches deep is 4 × 8 × 1 = 32 cubic feet.</p>
+      <h3>How many bags of soil do I need for a 4 × 8 raised bed?</h3>
+      <p>A 4 × 8 foot bed filled 12 inches deep holds 32 cubic feet. That is 32 bags of 1 cubic foot, 22 bags of 1.5 cubic feet, 16 bags of 2 cubic feet, or 13 bags of 2.5 cubic feet, rounded up.</p>
+      <h3>How many cubic feet are in a cubic yard of soil?</h3>
+      <p>One cubic yard is 27 cubic feet. To turn cubic feet into cubic yards, divide by 27, so 32 cubic feet is about 1.19 cubic yards.</p>
+      <h3>Should I buy bagged or bulk soil for a raised bed?</h3>
+      <p>University of Minnesota Extension says buying in bulk by the cubic yard is generally much cheaper than buying individual bags, which matters once you get near a cubic yard or more. For one small bed, bags are often simpler to carry.</p>
+      <h3>Does this calculator work for round beds?</h3>
+      <p>Yes. Choose Round and enter the diameter and depth. For example, a round bed 4 feet across and 12 inches deep holds about 12.6 cubic feet. You can also add several bed sizes and get one combined total.</p>
       <p class="muted source">Sources: Iowa State University Extension, <a href="https://yardandgarden.extension.iastate.edu/faq/how-do-i-determine-amount-soil-needed-fill-container-or-raised-bed">“How do I determine the amount of soil needed to fill a container or raised bed?”</a> and <a href="https://yardandgarden.extension.iastate.edu/faq/what-would-be-good-soil-mix-raised-bed">“What would be a good soil mix for a raised bed?”</a>; University of Minnesota Extension, <a href="https://extension.umn.edu/planting-and-growing-guides/raised-bed-gardens">“Raised bed gardens.”</a> More detail is in <a href="../SOURCES.md">SOURCES.md</a>.</p>
     </section>
     <section class="card notes-signup" aria-labelledby="notes-signup-title">
