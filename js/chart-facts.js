@@ -106,6 +106,13 @@
       phrase: 'Called a great cut flower, with color during most of the summer. “Most of the summer” is not a month list.',
       source: 'Clemson Cooperative Extension HGIC. “Summer- and Fall-Flowering Bulbs.”',
       href: 'https://hgic.clemson.edu/factsheet/summer-and-fall-flowering-bulbs/'
+    },
+    {
+      name: 'Gladiolus (Gladiolus)',
+      region: 'South Carolina',
+      phrase: 'Often grown as cut flowers. Space planting times a week or so apart to have gladiolus in bloom the entire summer.',
+      source: 'Clemson Cooperative Extension HGIC. “Summer- and Fall-Flowering Bulbs.”',
+      href: 'https://hgic.clemson.edu/factsheet/summer-and-fall-flowering-bulbs/'
     }
   ];
 
