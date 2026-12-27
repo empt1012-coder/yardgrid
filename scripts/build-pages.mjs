@@ -291,13 +291,13 @@ function toolsBlock() {
 }
 
 /* ---------- page shell, matching the existing pages ---------- */
-function shell({ urlPath, title, description, body, jsonld, nav, extraScripts }) {
+function shell({ urlPath, title, description, body, jsonld, nav, extraScripts, seoTitle }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(title)} · Bloom &amp; Bed Garden</title>
+  <title>${seoTitle ? esc(seoTitle) : esc(title) + ' · Bloom &amp; Bed Garden'}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/site.css">
@@ -343,7 +343,7 @@ ${extraScripts || ''}  <script src="/js/account.js"></script>
 function article(urlPath, headline, description) {
   return {
     '@context': 'https://schema.org', '@type': 'Article', headline: headline, description: description,
-    dateModified: UPDATED, mainEntityOfPage: SITE + urlPath,
+    dateModified: SEO[urlPath] ? '2026-12-27' : UPDATED, mainEntityOfPage: SITE + urlPath,
     author: { '@type': 'Organization', name: 'Bloom & Bed Garden', url: SITE + '/' },
     publisher: { '@type': 'Organization', name: 'Bloom & Bed Garden', url: SITE + '/' }
   };
@@ -379,7 +379,8 @@ function zonePage(data, s, prev, next) {
   const frostIso = YEAR + '-' + s.last.mmdd.slice(0, 2) + '-' + s.last.mmdd.slice(2);
   const title = 'Zone ' + s.zone + ': where it is, frost dates, planting calendar';
   const where = stateList(s.states, 4);
-  const description = 'Zone ' + s.zone + ' includes parts of ' + where + ' and more. Median last frost ' + s.last.text + ', first frost ' + s.first.text + ' (NOAA 1991–2020). Planting dates for 30 plants.';
+  const seo = SEO[urlPath];
+  const description = seo ? seo.description : 'Zone ' + s.zone + ' includes parts of ' + where + ' and more. Median last frost ' + s.last.text + ', first frost ' + s.first.text + ' (NOAA 1991–2020). Planting dates for 30 plants.';
   const range = zoneRange(s.zone);
   const dates = (p) => plantDates(logic, frostIso, p);
   const tomato = plants.find((p) => p.id === 'tomato');
@@ -431,12 +432,11 @@ ${rows}
       </tbody>
     </table>
     <p class="muted">Dates are averages, not a forecast. Soil temperature is a better planting signal when you have it (CSU GardenNotes #720).</p>
-    <p><a class="btn" href="/plan.html?zone=${encodeURIComponent(s.zone)}&amp;frost=${frostIso}">Plan a bed for zone ${s.zone}</a> <a class="btn secondary" href="/charts/planting-calendar.html?zone=${encodeURIComponent(s.zone)}">Zone ${s.zone} on the calendar chart</a></p>
+${seo ? '    <p>Planning for spring in zone ' + s.zone + '? See the <a href="/charts/monthly/january.html">January</a> and <a href="/charts/monthly/february.html">February</a> garden to-do lists, read <a href="/guides/raised-bed.html">how to plan a raised bed</a>, and use the <a href="/tools/soil-calculator.html">raised bed soil calculator</a> to work out how much soil to buy.</p>' + '\n' : ''}    <p><a class="btn" href="/plan.html?zone=${encodeURIComponent(s.zone)}&amp;frost=${frostIso}">Plan a bed for zone ${s.zone}</a> <a class="btn secondary" href="/charts/planting-calendar.html?zone=${encodeURIComponent(s.zone)}">Zone ${s.zone} on the calendar chart</a></p>
     <p class="muted">${prev ? `<a href="/zones/zone-${prev}.html">Zone ${prev}</a> · ` : ''}<a href="/zones/">All zones</a>${next ? ` · <a href="/zones/zone-${next}.html">Zone ${next}</a>` : ''}</p>
-    <p class="muted source">Sources: ${FROST_SOURCE} Updated ${UPDATED}.</p>`;
-  return { path: urlPath, html: shell({ urlPath, title, description, body, jsonld: article(urlPath, title, description) }) };
+    <p class="muted source">Sources: ${FROST_SOURCE} Updated ${seo ? '2026-12-27' : UPDATED}.</p>`;
+  return { path: urlPath, html: shell({ urlPath, title, description, body, jsonld: article(urlPath, title, description), seoTitle: seo && seo.title }) };
 }
-
 function zonesIndex(stats) {
   const urlPath = '/zones/';
   const title = 'Planting calendars and frost dates by USDA zone';
@@ -457,6 +457,26 @@ ${rows}
     <p class="muted source">Sources: ${FROST_SOURCE} Updated ${UPDATED}.</p>`;
   return { path: urlPath, file: 'zones/index.html', html: shell({ urlPath, title, description, body, jsonld: article(urlPath, title, description) }) };
 }
+
+/* Search snippets for selected pages (Dec 27, 2026). Headings stay separate. */
+const SEO = {
+  "/plants/tomato.html": {
+    "title": "Tomato spacing: how far apart to plant in raised beds",
+    "description": "How far apart to plant tomatoes: 1 staked or caged plant per 2 square feet (UF/IFAS), or 24 in for trellised tomatoes (CSU). Planting dates by zone."
+  },
+  "/plants/lettuce.html": {
+    "title": "Lettuce spacing in square foot gardening: 4 per sq ft",
+    "description": "Leaf lettuce spacing for square foot gardening: 4 per square foot, 6 in apart. Direct sow 2–4 weeks before last frost. About 60 days to harvest."
+  },
+  "/plants/broccoli.html": {
+    "title": "Broccoli spacing and when to plant: 1 per square foot",
+    "description": "How far apart to plant broccoli: 1 per square foot (SDSU), or 18 in apart (CSU). Start indoors 7–11 weeks before last frost, with dates by zone."
+  },
+  "/zones/zone-5b.html": {
+    "title": "Zone 5b: where it is, frost dates, and planting times",
+    "description": "Find where zone 5b is and when to plant. Median last frost May 5, first frost Oct 7 (NOAA 1991–2020), with planting dates for 30 garden plants."
+  }
+};
 
 function plantTitle(p) {
   if (p.id === 'cucumber') return 'When to plant cucumbers, 1 per square foot';
@@ -501,6 +521,12 @@ function plantDescription(p, daysWord) {
 export { plantDescription };
 
 /* ---------- plant page ---------- */
+const PLANT_NOTES = {
+  "tomato": "How far apart to plant tomatoes depends on how you support them. UF/IFAS gives a staked or caged tomato 2 square feet, while CSU lists 24 inches for a trellised tomato. Set the stake or cage at planting time.",
+  "lettuce": "For square foot gardening, place 4 leaf lettuce plants in one square, 6 inches apart. If you prefer wider spacing, CSU’s block spacing for leaf lettuce is 7–9 inches.",
+  "broccoli": "How far apart to plant broccoli: this grid uses 1 plant per square foot, 12 inches apart (SDSU). UF/IFAS gives broccoli 2 square feet, and CSU’s block spacing is 18 inches."
+};
+
 function plantPage(data, p, stats) {
   const { logic } = data;
   const urlPath = '/plants/' + p.id + '.html';
@@ -512,7 +538,8 @@ function plantPage(data, p, stats) {
   if (p.direct) timing.push('direct sow ' + relText(p.direct));
   if (p.fallDirect) timing.push('plant cloves ' + relText(p.fallDirect, 'the average first frost'));
   const daysWord = /^[\d–-]+$/.test(p.days) ? p.days + ' days' : p.days.replace(/^([\d–-]+) from /, '$1 days from ');
-  const description = plantDescription(p, daysWord);
+  const seo = SEO[urlPath];
+  const description = seo ? seo.description : plantDescription(p, daysWord);
   const answer = `${p.name}: <strong>${esc(countText(p))}</strong>. Days to harvest: <strong>${esc(daysWord)}</strong>.` +
     (timing.length ? ' ' + esc(timing.join('; ').replace(/^./, (c) => c.toUpperCase())) + '.' : ' ' + esc(p.timingNote || 'The sources used here give no frost-offset date for this plant.'));
   const facts = [
@@ -546,7 +573,7 @@ function plantPage(data, p, stats) {
   const srcs = plantSources(p).map((k) => `      <li>${esc(SRC[k][0])} <a href="${SRC[k][1]}">${esc(SRC[k][1].replace(/^https:\/\//, '').split('/')[0])}</a></li>`).join('\n');
   const body = `    <h1>${esc(title)}</h1>
     <p class="lede">${answer}</p>
-    <p>In a square-foot bed: ${esc(firstSentence(p.gridNote))} Compare other crops on the <a href="/charts/square-foot-spacing.html">spacing chart</a>, find your frost date by <a href="/tools/frost-dates.html">ZIP code</a>, or <a href="/plan.html?plant=${encodeURIComponent(p.id)}">plan this bed</a>.</p>
+${seo && PLANT_NOTES[p.id] ? '    <p>' + esc(PLANT_NOTES[p.id]) + '</p>' + '\n' : ''}    <p>In a square-foot bed: ${esc(firstSentence(p.gridNote))} Compare other crops on the <a href="/charts/square-foot-spacing.html">spacing chart</a>, find your frost date by <a href="/tools/frost-dates.html">ZIP code</a>, or <a href="/plan.html?plant=${encodeURIComponent(p.id)}">plan this bed</a>.</p>
     <table>
       <tbody>
 ${factRows}
@@ -569,13 +596,13 @@ ${fallRows}
       </tbody>
     </table>` : `    <p>No frost-offset dates are shown for ${esc(lower)}, because the sources used here do not give one.</p>`}
     <p><a class="btn" href="/plan.html?plant=${encodeURIComponent(p.id)}">Plan this bed</a> <a class="btn secondary" href="/plants/">All plants</a></p>
-    <p class="muted">See <a href="/guides/spacing.html">square-foot spacing</a> for how a count per square is worked out.</p>
+${seo ? '    <p>Filling a new bed for ' + esc(lower) + '? The <a href="/tools/soil-calculator.html">raised bed soil calculator</a> gives the cubic feet and bags of soil needed. For winter planning, see the <a href="/charts/monthly/january.html">January</a> and <a href="/charts/monthly/february.html">February</a> garden to-do lists.</p>' + '\n' : ''}    <p class="muted">See <a href="/guides/spacing.html">square-foot spacing</a> for how a count per square is worked out.</p>
     <h2>Sources</h2>
     <ul class="source">
 ${srcs}
     </ul>
-    <p class="muted source">Sources: extension guides listed above and in <a href="/SOURCES.md">SOURCES.md</a>. Zone frost dates: <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals">NOAA NCEI U.S. Climate Normals 1991–2020</a>. Updated ${UPDATED}.</p>`;
-  return { path: urlPath, html: shell({ urlPath, title, description, body, jsonld: article(urlPath, title, description), extraScripts: '  <script src="/js/affiliate-config.js"></script>\n  <script src="/js/affiliate.js"></script>\n' }) };
+    <p class="muted source">Sources: extension guides listed above and in <a href="/SOURCES.md">SOURCES.md</a>. Zone frost dates: <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals">NOAA NCEI U.S. Climate Normals 1991–2020</a>. Updated ${seo ? '2026-12-27' : UPDATED}.</p>`;
+  return { path: urlPath, html: shell({ urlPath, title, description, body, jsonld: article(urlPath, title, description), seoTitle: seo && seo.title, extraScripts: '  <script src="/js/affiliate-config.js"></script>\n  <script src="/js/affiliate.js"></script>\n' }) };
 }
 
 function plantsIndex(plants) {

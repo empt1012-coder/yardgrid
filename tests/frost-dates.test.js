@@ -36,7 +36,7 @@ assert.strictEqual(charts.frostSpan('0118', '0115').firstTag, 'the next winter')
 assert.strictEqual(charts.seasonDays('0000', '1120'), null);
 
 const html = fs.readFileSync(path.join(root, 'tools/frost-dates.html'), 'utf8');
-assert.ok(html.includes('<title>Last frost date by ZIP code · Bloom &amp; Bed Garden</title>'));
+assert.ok(html.includes('<title>Last frost date by ZIP code for 2027 spring planting</title>'));
 const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
 assert.ok(/last frost dates by ZIP code/i.test(desc), 'meta targets last frost dates by ZIP code');
 assert.ok(desc.length <= 160, 'meta stays near 155 characters: ' + desc.length);
