@@ -66,8 +66,8 @@ assert.ok(!/prototype|There is no account/i.test(about), 'about page matches the
 
 const planner = fs.readFileSync(path.join(root, 'js/planner.js'), 'utf8');
 assert.ok(!/affiliate-placeholder/.test(planner), 'old shopping placeholder is gone');
-assert.ok(/Buy seeds/.test(planner), 'shopping list can offer Buy seeds when a URL is set');
-assert.ok(/seedLinkHtml\(url, 'Buy seeds'\)/.test(planner), 'Buy seeds links come from the seed helper');
+assert.ok(/Seeds for this plan/.test(planner), 'shopping list can offer Seeds for this plan when a URL is set');
+assert.ok(/seeds\.seedLinkHtml\(url,/.test(planner), 'planner seed links come from the seed helper');
 assert.ok((planner.match(/cleanGarden\(/g) || []).length >= 5, 'every garden load is cleaned');
 const account = fs.readFileSync(path.join(root, 'js/account.js'), 'utf8');
 assert.ok(account.includes("$('plusMonthly').hidden = !!isPlus"), 'members do not see buy buttons in the planner');

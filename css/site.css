@@ -219,6 +219,7 @@ ul.source { padding-left: 1.2em; }
 /* Seed line: stays hidden until a shop URL is set in js/affiliate-config.js. */
 .seed-line[hidden] { display: none; }
 .seed-line { margin: 1em 0; }
+.plan-seeds { margin-top: 1.25em; border-top: 1px solid rgba(128, 128, 128, 0.35); padding-top: 0.25em; }
 
 
 /* ---------- Plus page ---------- */

@@ -47,9 +47,11 @@
         <a class="btn secondary" id="calLink" href="../charts/planting-calendar.html">Planting calendar</a>
         <a class="btn secondary" id="planLink" href="../plan.html">Plan this bed</a>
       </p>
+      <div id="frostSeeds" hidden>
+        <p class="seed-line" data-seed-default data-seed-topic="indoor" data-seed-label="Browse seeds to start indoors at Seeds Now" data-seed-second-topic="cool" data-seed-second-label="browse cool-season crop seeds" data-seed-intro="If you need seeds for these planting dates:" hidden></p>
+      </div>
     </div>
 
-    <p class="seed-line" data-seed-default data-seed-label="Shop seeds" hidden></p>
     <section class="card notes-signup" aria-labelledby="notes-signup-title">
       <h2 id="notes-signup-title">Get the weekly garden notes</h2>
       <p>Each Saturday email includes what to plant that week and the month's printable checklist. Free, unsubscribe anytime.</p>
@@ -157,6 +159,7 @@
           planLink.href = '../plan.html';
           caveat.hidden = true;
         }
+        document.getElementById('frostSeeds').hidden = !place.last;
         remember(place);
       }
 

@@ -37,27 +37,43 @@
   }
 
   function disclosureText() {
-    return cfg().disclosureText || 'We may earn a small commission if you buy through this link. It doesn\'t change the price, and every tool stays free.';
+    return cfg().disclosureText || 'Affiliate link: We may earn a small commission if you buy through this link. It doesn\'t change the price, and every tool stays free.';
   }
 
   function seedLinkHtml(url, label) {
-    return '<a href="' + esc(url) + '" target="_blank" rel="sponsored noopener">' + esc(label) + '</a>';
+    return '<a href="' + esc(url) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(label) + '</a>';
+  }
+
+  function productName(plantId, name) {
+    if (plantId === 'garlic') return 'garlic bulbs';
+    if (plantId === 'potato') return 'seed potatoes';
+    return name + ' seeds';
   }
 
   function defaultLabel(plantId) {
-    if (!plantId) return 'Shop seeds';
+    if (!plantId) return 'Browse seeds at Seeds Now';
     const plants = (root.YardPlants && root.YardPlants.list) || [];
+    let name = plantId;
     for (let i = 0; i < plants.length; i++) {
-      if (plants[i].id === plantId) return 'Shop ' + plants[i].name.toLowerCase() + ' seeds';
+      if (plants[i].id === plantId) name = plants[i].name.toLowerCase();
     }
-    return 'Shop ' + plantId + ' seeds';
+    return 'Browse ' + productName(plantId, name) + ' at Seeds Now';
   }
 
-  function lineHtml(plantId, label) {
-    const url = urlFor(plantId);
+  function topicUrl(topic) {
+    const topics = cfg().topics || {};
+    return cleanUrl(topics[topic]) || cleanUrl(cfg().defaultUrl);
+  }
+
+  function lineHtml(plantId, label, topic, intro, secondTopic, secondLabel) {
+    const url = topic ? topicUrl(topic) : urlFor(plantId);
     if (!url) return '';
     const text = label || defaultLabel(plantId);
-    return 'Seeds: ' + seedLinkHtml(url, text) + '. ' + esc(disclosureText()) + ' <a href="' + esc(disclosurePath()) + '">Full disclosure</a>.';
+    const prefix = intro || 'Seeds:';
+    let links = seedLinkHtml(url, text);
+    const second = secondTopic ? cleanUrl((cfg().topics || {})[secondTopic]) : '';
+    if (second && secondLabel) links += ' or ' + seedLinkHtml(second, secondLabel);
+    return esc(prefix) + ' ' + links + '. ' + esc(disclosureText()) + ' <a href="' + esc(disclosurePath()) + '">Full disclosure</a>.';
   }
 
   function fill(el) {
@@ -65,7 +81,11 @@
     const useDefault = el.hasAttribute('data-seed-default');
     const plantId = useDefault ? '' : (el.getAttribute('data-seed-plant') || '');
     const label = el.getAttribute('data-seed-label') || '';
-    const html = lineHtml(plantId, label || undefined);
+    const topic = el.getAttribute('data-seed-topic') || '';
+    const intro = el.getAttribute('data-seed-intro') || '';
+    const secondTopic = el.getAttribute('data-seed-second-topic') || '';
+    const secondLabel = el.getAttribute('data-seed-second-label') || '';
+    const html = lineHtml(plantId, label || undefined, topic, intro, secondTopic, secondLabel);
     if (!html) {
       el.hidden = true;
       el.innerHTML = '';
@@ -89,6 +109,8 @@
 
   return {
     urlFor: urlFor,
+    topicUrl: topicUrl,
+    productName: productName,
     disclosurePath: disclosurePath,
     disclosureText: disclosureText,
     seedLinkHtml: seedLinkHtml,

@@ -555,18 +555,24 @@
     if (!shop.length) $('shop').innerHTML = '<p class="muted">The list fills in as you place plants.</p>';
     else {
       const seeds = window.BloomAffiliateApi;
-      function seedUrl(id) { return seeds && seeds.urlFor ? seeds.urlFor(id) : ''; }
-      let shown = false;
       const rows = shop.map(function (item) {
-        const url = seedUrl(item.id);
-        const buy = url ? '<br>' + seeds.seedLinkHtml(url, 'Buy seeds') : '';
-        if (url) shown = true;
-        return '<tr><td>' + esc(item.name) + '<br><span class="muted">' + esc(item.squares) + ' sq</span>' + buy + '</td><td>' + esc(item.plants) + '</td></tr>';
+        return '<tr><td>' + esc(item.name) + '<br><span class="muted">' + esc(item.squares) + ' sq</span></td><td>' + esc(item.plants) + '</td></tr>';
       });
       let html = '<table><thead><tr><th>Plant</th><th>Plants</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
       html += '<p class="muted">Packet seed counts are not in the extension charts used here, so this list counts plants, not packets.</p>';
-      if (shown) {
-        html += '<p class="muted">' + esc(seeds.disclosureText()) + ' <a href="' + esc(seeds.disclosurePath()) + '">Full disclosure</a>.</p>';
+      const seedLinks = [];
+      shop.forEach(function (item) {
+        const url = seeds && seeds.urlFor ? seeds.urlFor(item.id) : '';
+        if (url) {
+          const label = seeds.productName(item.id, item.name.toLowerCase());
+          seedLinks.push('<li>' + seeds.seedLinkHtml(url, label.charAt(0).toUpperCase() + label.slice(1)) + '</li>');
+        }
+      });
+      if (seedLinks.length) {
+        html += '<div class="plan-seeds"><p><strong>Seeds for this plan</strong></p>' +
+          '<p>These optional links go to Seeds Now. ' + esc(seeds.disclosureText()) +
+          ' <a href="' + esc(seeds.disclosurePath()) + '">Full disclosure</a>.</p>' +
+          '<ul>' + seedLinks.join('') + '</ul></div>';
       }
       $('shop').innerHTML = html;
     }

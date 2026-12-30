@@ -20,7 +20,6 @@ Then open http://127.0.0.1:8787/
 
 ## What is placeholder
 
-- There is no “Buy seeds” link. The planner's shopping list has a code comment where one could go once an affiliate program is approved. Nothing is joined yet.
 - Contact is hello@bloomandbedgarden.com (forwarded mail).
 - There are no social accounts yet, so the footer has no social links.
 - Ad spots are HTML comments only. There is no ad code.
