@@ -48,7 +48,7 @@ const liveCucumber = cfg.plants.cucumber;
 const html = api.lineHtml('cucumber', 'Shop cucumber seeds');
 assert.ok(html.indexOf('Seeds:') === 0);
 assert.ok(html.includes('target="_blank"'));
-assert.ok(html.includes('rel="sponsored noopener"'));
+assert.ok(html.includes('rel="sponsored nofollow noopener"'));
 assert.ok(html.includes('href="' + api.esc(liveCucumber) + '"'));
 assert.ok(html.includes('Shop cucumber seeds'));
 assert.ok(html.includes('Full disclosure'));
@@ -80,7 +80,7 @@ assert.strictEqual(api.urlFor(''), 'https://ok.test/home', 'defaultUrl is used w
 assert.strictEqual(api.urlFor('garlic'), 'https://ok.test/home');
 
 const buy = api.seedLinkHtml('https://ok.test/home', 'Buy seeds');
-assert.strictEqual(buy, '<a href="https://ok.test/home" target="_blank" rel="sponsored noopener">Buy seeds</a>');
+assert.strictEqual(buy, '<a href="https://ok.test/home" target="_blank" rel="sponsored nofollow noopener">Buy seeds</a>');
 
 cfg.defaultUrl = savedDefault;
 cfg.plants = savedPlants;
@@ -105,5 +105,84 @@ assert.ok(plan.includes('js/affiliate-config.js') && plan.includes('js/affiliate
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 assert.ok(sitemap.includes('<loc>https://bloomandbedgarden.com/disclosure.html</loc>'));
+
+
+/* Every plant and general seasonal placement uses a tracked, disclosed link. */
+vm.runInContext(fs.readFileSync(path.join(root, 'js/plants.js'), 'utf8'), ctx);
+const plantList = ctx.YardPlants.list;
+assert.strictEqual(plantList.length, 30);
+assert.deepStrictEqual(Object.keys(cfg.plants).sort(), Array.from(plantList, function (p) { return p.id; }).sort());
+
+function checkLinks(rendered, label) {
+  const links = rendered.match(/<a href="https:[^"]+"[^>]*>/g) || [];
+  assert.ok(links.length > 0, label + ' has an affiliate link');
+  links.forEach(function (a) {
+    const url = new URL(a.match(/href="([^"]+)"/)[1].replace(/&amp;/g, '&'));
+    assert.strictEqual(url.origin, 'https://www.seedsnow.com', label);
+    assert.deepStrictEqual(url.searchParams.getAll('rfsn'), ['9446175.15dcdb'], label + ' tracking');
+    assert.ok(a.includes('rel="sponsored nofollow noopener"'), label + ' rel');
+  });
+  assert.ok(rendered.includes('Affiliate link: We may earn a small commission'), label + ' disclosure');
+  assert.ok(rendered.includes('href="/disclosure.html"'), label + ' full disclosure');
+}
+
+plantList.forEach(function (p) {
+  const page = fs.readFileSync(path.join(root, 'plants', p.id + '.html'), 'utf8');
+  const tags = page.match(/<p class="seed-line"[^>]*>/g) || [];
+  assert.strictEqual(tags.length, 1, p.id + ' has one Seeds line');
+  const attrs = {};
+  tags[0].replace(/([a-z-]+)="([^"]*)"/g, function (_, k, v) { attrs[k] = v; return _; });
+  assert.strictEqual(attrs['data-seed-plant'], p.id);
+  const at = page.indexOf(tags[0]);
+  assert.ok(at > page.indexOf('Plan this bed</a> <a class="btn secondary" href="/plants/"'), p.id + ' seed line follows the content and planner link');
+  assert.ok(at < page.indexOf('<h2>Sources</h2>'));
+  assert.ok(page.includes('/js/affiliate-config.js') && page.includes('/js/affiliate.js'));
+  const rendered = api.lineHtml(p.id, attrs['data-seed-label'], '', attrs['data-seed-intro']);
+  checkLinks(rendered, p.id);
+  assert.notStrictEqual(cfg.plants[p.id], cfg.defaultUrl, p.id + ' has a crop-specific link');
+});
+assert.ok(api.lineHtml('garlic').includes('Browse garlic bulbs at Seeds Now'));
+assert.ok(api.lineHtml('potato').includes('Browse seed potatoes at Seeds Now'));
+assert.ok(api.lineHtml('wintersquash').includes('Browse winter squash seeds at Seeds Now'));
+
+const frostResult = frost.slice(frost.indexOf('<div class="card frost-results"'), frost.indexOf('<section class="card notes-signup"'));
+assert.ok(frostResult.includes('id="frostSeeds"') && frostResult.includes('data-seed-topic="indoor"') && frostResult.includes('data-seed-second-topic="cool"'), 'frost seed links are inside results');
+assert.ok(frostResult.indexOf('id="planLink"') < frostResult.indexOf('id="frostSeeds"'), 'free tools come before frost seed links');
+checkLinks(api.lineHtml('', 'Indoor', 'indoor', 'If you need seeds:', 'cool', 'Cool'), 'frost');
+
+const frostGuide = fs.readFileSync(path.join(root, 'guides/frost-date.html'), 'utf8');
+assert.strictEqual((frostGuide.match(/class="seed-line"/g) || []).length, 1);
+assert.ok(frostGuide.includes('/js/affiliate-config.js') && frostGuide.includes('/js/affiliate.js'));
+['tools/soil-calculator.html', 'guides/raised-bed.html', 'guides/spacing.html'].forEach(function (f) {
+  assert.ok(!/seed-line|seedsnow\.com|affiliate-config/.test(fs.readFileSync(path.join(root, f), 'utf8')), f + ' has no affiliate placement');
+});
+
+const plannerJs = fs.readFileSync(path.join(root, 'js/planner.js'), 'utf8');
+const shopBlock = plannerJs.slice(plannerJs.indexOf('const shop = Logic.shopping('), plannerJs.indexOf("\n    const notes = [];"));
+assert.ok(shopBlock.length > 0);
+function renderShop(plants, seeds) {
+  const el = {};
+  vm.runInNewContext(shopBlock, {
+    Logic: { shopping: function () { return plants; } },
+    state: { plants: [] }, byId: {},
+    window: { BloomAffiliateApi: seeds },
+    $: function () { return el; },
+    esc: api.esc
+  });
+  return el.innerHTML;
+}
+const planned = renderShop([
+  { id: 'tomato', name: 'Tomato', squares: 2, plants: 1 },
+  { id: 'garlic', name: 'Garlic', squares: 1, plants: 4 }
+], api);
+assert.ok(planned.includes('Seeds for this plan'));
+assert.ok(!planned.slice(0, planned.indexOf('</table>')).includes('seedsnow.com'), 'free shopping list has no affiliate links');
+assert.ok(planned.indexOf('Affiliate link:') < planned.indexOf('https://www.seedsnow.com'), 'planner disclosure comes before its links');
+checkLinks(planned, 'planner');
+assert.ok(!renderShop([], api).includes('seedsnow.com'));
+assert.ok(renderShop([{ id: 'tomato', name: 'Tomato', squares: 2, plants: 1 }], null).includes('<table>'), 'shopping list works without affiliates');
+
+assert.ok(disc.includes('Every tool on this site stays free to use.'));
+assert.ok(disc.includes(cfg.disclosureText));
 
 console.log('affiliate tests passed');
