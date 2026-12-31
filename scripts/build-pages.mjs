@@ -282,6 +282,7 @@ function toolsBlock() {
       <ul>
         <li><a href="/charts/what-to-plant.html">What to plant this week</a></li>
         <li><a href="/tools/frost-dates.html">Frost dates by ZIP code</a></li>
+        <li><a href="/tools/seed-starting.html">When to start seeds indoors</a></li>
         <li><a href="/tools/soil-calculator.html">Soil calculator</a></li>
         <li><a href="/charts/square-foot-spacing.html">Square-foot spacing</a></li>
         <li><a href="/charts/companions.html">Companions</a></li>
@@ -576,7 +577,7 @@ function plantPage(data, p, stats) {
   const srcs = plantSources(p).map((k) => `      <li>${esc(SRC[k][0])} <a href="${SRC[k][1]}">${esc(SRC[k][1].replace(/^https:\/\//, '').split('/')[0])}</a></li>`).join('\n');
   const body = `    <h1>${esc(title)}</h1>
     <p class="lede">${answer}</p>
-${seo && PLANT_NOTES[p.id] ? '    <p>' + esc(PLANT_NOTES[p.id]) + '</p>' + '\n' : ''}    <p>In a square-foot bed: ${esc(firstSentence(p.gridNote))} Compare other crops on the <a href="/charts/square-foot-spacing.html">spacing chart</a>, find your frost date by <a href="/tools/frost-dates.html">ZIP code</a>, or <a href="/plan.html?plant=${encodeURIComponent(p.id)}">plan this bed</a>.</p>
+${seo && PLANT_NOTES[p.id] ? '    <p>' + esc(PLANT_NOTES[p.id]) + '</p>' + '\n' : ''}    <p>In a square-foot bed: ${esc(firstSentence(p.gridNote))} Compare other crops on the <a href="/charts/square-foot-spacing.html">spacing chart</a>, find your frost date by <a href="/tools/frost-dates.html">ZIP code</a>${['tomato','pepper','eggplant','broccoli','cabbage','kale','lettuce','onion','leek','basil','cucumber','squash','cantaloupe','watermelon','marigold','wintersquash'].includes(p.id) ? ', see <a href="/tools/seed-starting.html">when to start seeds indoors</a> for your ZIP' : ''}, or <a href="/plan.html?plant=${encodeURIComponent(p.id)}">plan this bed</a>.</p>
     <table>
       <tbody>
 ${factRows}

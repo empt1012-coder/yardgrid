@@ -264,6 +264,8 @@
     if (!slots) return;
     var openBox = $('openSavedBox');
     if (openBox) openBox.hidden = !slots.shouldShowOpenSaved({ savedCount: namedSaves().length });
+    var signal = $('plusSignal');
+    if (signal) signal.hidden = !(slots.plantCount(state) >= 1 && !state.viewOnly && !state.demo);
     var keep = $('keepGarden');
     if (!keep) return;
     keep.hidden = !slots.shouldShowKeepPanel({
