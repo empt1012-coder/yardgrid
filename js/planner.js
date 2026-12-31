@@ -584,6 +584,12 @@
         notes.push('<div class="note ' + n.kind + '"><strong>' + esc(bed.name) + ' · ' + esc(names) + '</strong><br>' + esc(n.text) + '</div>');
       });
     });
+    const planAmazon = $('planAmazon');
+    if (planAmazon) {
+      if (state.beds.length && shop.length && window.BloomAffiliateApi && window.BloomAffiliateApi.fillAmazon) window.BloomAffiliateApi.fillAmazon(planAmazon);
+      else { planAmazon.innerHTML = ''; planAmazon.hidden = true; }
+    }
+
     $('notes').innerHTML = notes.join('') || '<p class="muted">Neighbor notes show up only for pairs with a source. Most old companion charts are not used here.</p>';
 
     const saves = namedSaves();

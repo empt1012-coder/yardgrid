@@ -153,9 +153,10 @@ checkLinks(api.lineHtml('', 'Indoor', 'indoor', 'If you need seeds:', 'cool', 'C
 const frostGuide = fs.readFileSync(path.join(root, 'guides/frost-date.html'), 'utf8');
 assert.strictEqual((frostGuide.match(/class="seed-line"/g) || []).length, 1);
 assert.ok(frostGuide.includes('/js/affiliate-config.js') && frostGuide.includes('/js/affiliate.js'));
-['tools/soil-calculator.html', 'guides/raised-bed.html', 'guides/spacing.html'].forEach(function (f) {
-  assert.ok(!/seed-line|seedsnow\.com|affiliate-config/.test(fs.readFileSync(path.join(root, f), 'utf8')), f + ' has no affiliate placement');
+['tools/soil-calculator.html', 'guides/raised-bed.html'].forEach(function (f) {
+  assert.ok(!/seed-line|seedsnow\.com/.test(fs.readFileSync(path.join(root, f), 'utf8')), f + ' has no seed placement');
 });
+assert.ok(!/seed-line|seedsnow\.com/.test(fs.readFileSync(path.join(root, 'guides/spacing.html'), 'utf8')), 'spacing guide has no seed placement');
 
 const plannerJs = fs.readFileSync(path.join(root, 'js/planner.js'), 'utf8');
 const shopBlock = plannerJs.slice(plannerJs.indexOf('const shop = Logic.shopping('), plannerJs.indexOf("\n    const notes = [];"));

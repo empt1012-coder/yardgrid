@@ -797,3 +797,9 @@ button.on { outline: 2px solid var(--green); outline-offset: -1px; background: v
 .keep-garden .row { margin: 0 0 10px; }
 .open-saved button { width: 100%; }
 
+
+.amazon-line { margin: 1.5em 0; font-size: 0.95em; border-top: 1px solid rgba(128, 128, 128, 0.35); padding-top: 0.5em; }
+.amazon-line h2 { margin-top: 0.5em; font-size: 1.4em; }
+.amazon-line li { margin: 0.35em 0; }
+#panel-list .amazon-line h2 { font-size: 1.15em; }
+.amazon-line[hidden] { display: none; }

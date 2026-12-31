@@ -95,11 +95,53 @@
     el.hidden = false;
   }
 
+  function amazonHtml(placementId) {
+    const amazon = cfg().amazon;
+    if (!amazon || !amazon.tag || !amazon.placements || !amazon.products || !amazon.disclosureText) return '';
+    const own = Object.prototype.hasOwnProperty;
+    const p = own.call(amazon.placements, placementId) ? amazon.placements[placementId] : null;
+    if (!p) return '';
+    let html = '';
+    let count = 0;
+    (p.items || []).forEach(function (item) {
+      const id = item.product;
+      const product = own.call(amazon.products, id) ? amazon.products[id] : null;
+      if (!product || !product.query || !product.label) return;
+      const query = encodeURIComponent(product.query).replace(/%20/g, '+');
+      const url = 'https://www.amazon.com/s?k=' + query + '&tag=' + encodeURIComponent(amazon.tag);
+      if (count === 0 || item.heading) {
+        if (count > 0) html += '</ul>';
+        if (item.heading) html += '<h3>' + esc(item.heading) + '</h3>';
+        html += '<ul>';
+      }
+      html += '<li>' + seedLinkHtml(url, product.label + ' (Amazon)') + '. ' + esc(item.why) + '</li>';
+      count++;
+    });
+    if (!count) return '';
+    html += '</ul>';
+    let heading = '';
+    if (p.gear) heading = '<h2>What you&#39;ll need</h2><p class="muted">Optional supplies. Use what you already have, or buy from any shop.</p>';
+    heading += '<p class="amazon-disclosure">' + esc(amazon.disclosureText) + ' <a href="' + esc(disclosurePath()) + '">Full disclosure</a>.</p>';
+    if (p.gear) html += '<p><a href="' + esc(p.gear) + '">See the gear list for this step</a></p>';
+    return heading + html;
+  }
+
+  function fillAmazon(el) {
+    if (!el) return;
+    const html = amazonHtml(el.getAttribute('data-amazon'));
+    el.innerHTML = html;
+    el.hidden = !html;
+  }
+
   function mount(doc) {
     const d = doc || (typeof document !== 'undefined' ? document : null);
     if (!d || !d.querySelectorAll) return;
     const nodes = d.querySelectorAll('.seed-line[data-seed-plant], .seed-line[data-seed-default]');
     for (let i = 0; i < nodes.length; i++) fill(nodes[i]);
+    const supplies = d.querySelectorAll('[data-amazon]');
+    for (let i = 0; i < supplies.length; i++) {
+      if (!supplies[i].hasAttribute('data-amazon-deferred')) fillAmazon(supplies[i]);
+    }
   }
 
   if (typeof document !== 'undefined') {
@@ -116,6 +158,8 @@
     seedLinkHtml: seedLinkHtml,
     lineHtml: lineHtml,
     fill: fill,
+    amazonHtml: amazonHtml,
+    fillAmazon: fillAmazon,
     mount: mount,
     esc: esc
   };
