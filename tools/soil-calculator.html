@@ -63,6 +63,7 @@
       </table>
     </div>
 
+    <section class="amazon-line no-print" id="soilAmazon" data-amazon-deferred data-amazon="soilCalculator" hidden></section>
     <section class="prose">
       <h2 id="bed-sizes">Soil for common raised bed sizes</h2>
       <p>These amounts come from the same math as the calculator: inside length × width × depth. Bag counts are rounded up.</p>
@@ -165,6 +166,7 @@
       <a href="../about.html">About</a>
       <a href="../plus.html">Plus</a>
       <a href="../privacy.html">Privacy</a>
+      <a href="/guides/garden-gear.html">Garden gear</a>
       <a href="../disclosure.html">Disclosure</a>
       <a href="../terms.html">Terms</a>
       <a href="../contact.html">Contact</a>
@@ -173,6 +175,8 @@
     </nav>
   </footer>
   <script src="../js/soil.js"></script>
+  <script src="../js/affiliate-config.js"></script>
+  <script src="../js/affiliate.js"></script>
   <script>
     (function () {
       var soil = window.YardSoil;
@@ -277,6 +281,13 @@
         var note = document.getElementById('resultNote');
         var bagRows = document.getElementById('bagRows');
         var mixRows = document.getElementById('mixRows');
+        var soilAmazon = document.getElementById('soilAmazon');
+        if (soilAmazon) {
+          if (result && window.BloomAffiliateApi && window.BloomAffiliateApi.fillAmazon) {
+            if (!soilAmazon.innerHTML) window.BloomAffiliateApi.fillAmazon(soilAmazon);
+            soilAmazon.hidden = !soilAmazon.innerHTML;
+          } else soilAmazon.hidden = true;
+        }
         if (!result) {
           totalFt.textContent = 'Enter the bed size';
           totalYd.textContent = '';

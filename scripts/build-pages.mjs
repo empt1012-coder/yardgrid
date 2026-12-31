@@ -11,6 +11,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
+const amazonPlants = Object.fromEntries(["tomato","cucumber","pea","broccoli","cabbage","kale","kohlrabi","mustard","turnip","pepper","eggplant","leek","carrot","parsnip","lettuce","spinach","bean","potato","garlic","onion","squash","wintersquash","cantaloupe","watermelon","basil","marigold"].map(id => [id, true]));
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://bloomandbedgarden.com';
 const UPDATED = '2026-12-12';
@@ -328,6 +329,7 @@ ${toolsBlock()}
       <a href="/plants/">Plants</a>
       <a href="/about.html">About</a>
       <a href="/privacy.html">Privacy</a>
+      <a href="/guides/garden-gear.html">Garden gear</a>
       <a href="/disclosure.html">Disclosure</a>
       <a href="/terms.html">Terms</a>
       <a href="/contact.html">Contact</a>
@@ -597,7 +599,7 @@ ${fallRows}
     <p><a class="btn" href="/plan.html?plant=${encodeURIComponent(p.id)}">Plan this bed</a> <a class="btn secondary" href="/plants/">All plants</a></p>
 ${seo ? '    <p>Filling a new bed for ' + esc(lower) + '? The <a href="/tools/soil-calculator.html">raised bed soil calculator</a> gives the cubic feet and bags of soil needed. For winter planning, see the <a href="/charts/monthly/january.html">January</a> and <a href="/charts/monthly/february.html">February</a> garden to-do lists.</p>' + '\n' : ''}    <p class="muted">See <a href="/guides/spacing.html">square-foot spacing</a> for how a count per square is worked out.</p>
     <p class="seed-line" data-seed-plant="${p.id}" data-seed-label="${esc('Browse ' + (p.id === 'garlic' ? 'garlic bulbs' : p.id === 'potato' ? 'seed potatoes' : p.name.toLowerCase() + ' seeds') + ' at Seeds Now')}" data-seed-intro="${p.id === 'garlic' || p.id === 'potato' ? 'If you need planting stock:' : 'If you need seeds for this crop:'}" hidden></p>
-    <h2>Sources</h2>
+${amazonPlants[p.id] ? "    <section class=\"amazon-line no-print\" data-amazon=\"plant-" + p.id + "\" hidden></section>\n" : ""}    <h2>Sources</h2>
     <ul class="source">
 ${srcs}
     </ul>

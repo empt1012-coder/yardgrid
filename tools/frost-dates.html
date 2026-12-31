@@ -50,6 +50,7 @@
       <div id="frostSeeds" hidden>
         <p class="seed-line" data-seed-default data-seed-topic="indoor" data-seed-label="Browse seeds to start indoors at Seeds Now" data-seed-second-topic="cool" data-seed-second-label="browse cool-season crop seeds" data-seed-intro="If you need seeds for these planting dates:" hidden></p>
       </div>
+      <section class="amazon-line no-print" id="frostAmazon" data-amazon-deferred data-amazon="frostDates" hidden></section>
     </div>
 
     <section class="card notes-signup" aria-labelledby="notes-signup-title">
@@ -90,6 +91,7 @@
       <a href="../about.html">About</a>
       <a href="../plus.html">Plus</a>
       <a href="../privacy.html">Privacy</a>
+      <a href="/guides/garden-gear.html">Garden gear</a>
       <a href="../disclosure.html">Disclosure</a>
       <a href="../terms.html">Terms</a>
       <a href="../contact.html">Contact</a>
@@ -160,6 +162,11 @@
           caveat.hidden = true;
         }
         document.getElementById('frostSeeds').hidden = !place.last;
+        var frostAmazon = document.getElementById('frostAmazon');
+        if (frostAmazon) {
+          if (place.last && window.BloomAffiliateApi && window.BloomAffiliateApi.fillAmazon) window.BloomAffiliateApi.fillAmazon(frostAmazon);
+          else frostAmazon.hidden = true;
+        }
         remember(place);
       }
 
