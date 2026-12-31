@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="5aUDvTAJZvLllM0J9P71zy-qEro_l_k9VWzHumEw2vs" />
+  <title>When to start seeds indoors by ZIP code: 2027 start dates</title>
+  <meta name="description" content="When to start seeds indoors by ZIP code. Enter your ZIP for indoor seed-starting dates and set-out dates for tomatoes, peppers, broccoli, onions, and more.">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="canonical" href="https://bloomandbedgarden.com/tools/seed-starting.html">
+  <script src="../js/config.js"></script>
+  <script>yardMeta("/tools/seed-starting.html");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"When to start seeds indoors by ZIP code","url":"https://bloomandbedgarden.com/tools/seed-starting.html","description":"Free tool that turns a ZIP code into indoor seed-starting dates and set-out dates for common crops, counted from the average last spring frost.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Bloom & Bed Garden","url":"https://bloomandbedgarden.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I know when to start seeds indoors?","acceptedAnswer":{"@type":"Answer","text":"Find your average last spring frost date, then count back the weeks each crop needs indoors plus any time it waits before it can go outside. Enter your ZIP code above and the table does that for each crop."}},{"@type":"Question","name":"When should I start tomato seeds indoors?","acceptedAnswer":{"@type":"Answer","text":"Colorado State University Extension lists tomato transplants as 5–7 weeks old, and very tender crops usually wait 2 or more weeks after the average last frost. Counting back from that set-out date, tomato seeds start about 3–5 weeks before the last frost. University of Minnesota Extension says to start tomatoes 5–6 weeks before planting outside."}},{"@type":"Question","name":"Is it bad to start seeds too early?","acceptedAnswer":{"@type":"Answer","text":"It can be. Colorado State University Extension notes that starting too early usually gives spindly plants from crowding and lack of light, so starting inside the window is usually better than starting weeks ahead of it."}},{"@type":"Question","name":"Can I start seeds indoors without grow lights?","acceptedAnswer":{"@type":"Answer","text":"University of Minnesota Extension says fluorescent or LED lights work better than a sunny window alone, because seedlings grown in low light tend to stretch and lean. A bright window can still work if you turn the trays often."}}]}]}</script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="../index.html"><img src="../images/favicon.svg" alt="" width="32" height="32"><span>Bloom &amp; Bed Garden</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../plan.html">Planner</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../charts/planting-calendar.html">Charts</a>
+      <a href="../guides/raised-bed.html">Guides</a>
+      <a href="../supplies.html">Supplies</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>When to start seeds indoors by ZIP code</h1>
+    <p class="lede">Enter your ZIP code to see when to start seeds indoors for 19 common crops, and when to move them outside. Each date is counted in weeks from your area's average last spring frost date, using university extension guides.</p>
+
+    <form class="row" id="seedForm">
+      <label>ZIP code <input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="10001" required></label>
+      <button type="submit" class="btn" id="lookup">Show start dates</button>
+    </form>
+    <p id="status" class="note"></p>
+
+    <div class="card seed-results" id="results" hidden>
+      <h2 id="resultsTitle">Indoor seed-starting dates</h2>
+      <p class="frost-stat"><span class="frost-label">Average last spring 32°F</span> <strong id="lastDate"></strong></p>
+      <p class="muted" id="placeNote"></p>
+      <p class="muted" id="todayNote"></p>
+      <div class="table-scroll">
+      <table class="seed-table" id="seedTable">
+        <thead>
+          <tr><th scope="col">Crop</th><th scope="col">Start seeds indoors</th><th scope="col">Move outside</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody id="seedRows"></tbody>
+      </table>
+      </div>
+      <p class="muted">Sorted by the first indoor start date. Dates are averages counted from the NOAA 1991–2020 last spring 32°F date, not a forecast. Check the seed packet too, and harden seedlings off before moving them outside.</p>
+      <p class="muted seed-legend"><span class="seed-badge now">Start now</span> today is inside the indoor start window. <span class="seed-badge soon">Coming up</span> the window opens within the next 3 weeks. <span class="seed-badge later">Later</span> more than 3 weeks away. <span class="seed-badge past">Passed</span> this spring's window has ended.</p>
+      <p class="frost-actions no-print">
+        <button type="button" class="btn secondary" id="printBtn">Print this table</button>
+        <a class="btn secondary" id="frostLink" href="frost-dates.html">Frost dates by ZIP code</a>
+        <a class="btn secondary" id="calLink" href="../charts/planting-calendar.html">Planting calendar</a>
+        <a class="btn secondary" href="../plan.html">Plan this bed</a>
+      </p>
+      <div id="seedNext" class="seed-next no-print">
+        <p>Getting ready to sow? <a href="/supplies.html#seed-starting">Trays, lights and mix we'd use</a> are on the Supplies page.</p>
+        <p class="seed-line" data-seed-default data-seed-topic="indoor" data-seed-label="Browse seeds to start indoors at Seeds Now" data-seed-intro="Need seeds?"></p>
+      </div>
+    </div>
+
+    <section class="prose">
+      <h2>How the dates are worked out</h2>
+      <p>Extension guides give indoor start times as the age a transplant should be, counted back from when it can go outside. This tool uses the same idea: it takes your ZIP code's average last spring frost date, counts to the usual set-out time for each crop, and then counts back the weeks that crop spends indoors. Crops that go out before the last frost, such as broccoli and cabbage, therefore start earlier than crops that wait until after it, such as tomatoes and peppers.</p>
+      <p>The frost date is the NOAA 1991–2020 50% date for 32°F at the nearest station, the same figure as the <a href="frost-dates.html">frost dates by ZIP code</a> tool. In about half of years the last frost comes later, so treat the dates as a guide and watch the forecast. For a chart of every crop's windows, see the <a href="../charts/planting-calendar.html">planting calendar by zone</a>, or check <a href="../charts/what-to-plant.html">what to plant this week</a>.</p>
+
+      <h2>Weeks used for each crop</h2>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Crop</th><th scope="col">Weeks indoors before set-out</th><th scope="col">Set out, relative to last spring frost</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Onions</th><td>10–12</td><td>2–4 weeks before (CSU hardy crops)</td></tr>
+          <tr><th scope="row">Leeks</th><td>6–8</td><td>2 weeks before</td></tr>
+          <tr><th scope="row">Broccoli, cabbage</th><td>5–7</td><td>2–4 weeks before</td></tr>
+          <tr><th scope="row">Cauliflower</th><td>5–7</td><td>0–2 weeks before (CSU semi-hardy crops)</td></tr>
+          <tr><th scope="row">Kale, leaf lettuce</th><td>About 4</td><td>2–4 weeks before</td></tr>
+          <tr><th scope="row">Parsley</th><td>6–8 weeks before the last frost</td><td>Around the last frost</td></tr>
+          <tr><th scope="row">Eggplant</th><td>6–9</td><td>2 weeks after</td></tr>
+          <tr><th scope="row">Peppers</th><td>6–8</td><td>2 weeks after</td></tr>
+          <tr><th scope="row">Tomatoes</th><td>5–7</td><td>2 weeks after</td></tr>
+          <tr><th scope="row">Basil</th><td>6–8</td><td>After the last frost</td></tr>
+          <tr><th scope="row">Marigolds, zinnias</th><td>4</td><td>Around the last frost</td></tr>
+          <tr><th scope="row">Cucumbers</th><td>3–4</td><td>After the last frost</td></tr>
+          <tr><th scope="row">Summer squash</th><td>About 4 weeks before the last frost</td><td>After frost danger has passed</td></tr>
+          <tr><th scope="row">Cantaloupe, watermelon, winter squash</th><td>2–3, only if you transplant</td><td>2 weeks after</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Kale, lettuce, cucumbers, squash, and melons can also be sown straight into the garden. Starting them indoors is optional and mainly gives an earlier harvest or helps where the season is short. The indoor dates for broccoli, cabbage, leeks, tomatoes, peppers, eggplant, and melons match the indoor dates on the <a href="../charts/planting-calendar.html">planting calendar</a> and the plant pages.</p>
+
+      <h2>Seed-starting questions</h2>
+      <h3>How do I know when to start seeds indoors?</h3>
+      <p>Find your average last spring frost date, then count back the weeks each crop needs indoors plus any time it waits before it can go outside. Enter your ZIP code above and the table does that for each crop.</p>
+      <h3>When should I start tomato seeds indoors?</h3>
+      <p>Colorado State University Extension lists tomato transplants as 5–7 weeks old, and very tender crops usually wait 2 or more weeks after the average last frost. Counting back from that set-out date, tomato seeds start about 3–5 weeks before the last frost. University of Minnesota Extension says to start tomatoes 5–6 weeks before planting outside.</p>
+      <h3>Is it bad to start seeds too early?</h3>
+      <p>It can be. Colorado State University Extension notes that starting too early usually gives spindly plants from crowding and lack of light, so starting inside the window is usually better than starting weeks ahead of it.</p>
+      <h3>Can I start seeds indoors without grow lights?</h3>
+      <p>University of Minnesota Extension says fluorescent or LED lights work better than a sunny window alone, because seedlings grown in low light tend to stretch and lean. A bright window can still work if you turn the trays often.</p>
+      <p class="muted source">Sources: Colorado State University Extension, <a href="https://extension.colostate.edu/resource/vegetable-planting-guide/">“Vegetable Planting Guide,” GardenNotes #720</a> (transplant ages, hardy, semi-hardy, and very tender windows); <a href="https://extension.colostate.edu/resource/vegetable-gardening-in-the-mountains/">“Vegetable Gardening in the Mountains”</a> (leeks, summer squash); <a href="https://extension.colostate.edu/resource/growing-annual-plants-from-seed/">“Growing Annual Plants from Seed”</a> (marigold and zinnia, 4 weeks indoors; starting too early); University of Minnesota Extension, <a href="https://extension.umn.edu/vegetables/growing-onions">“Growing onions”</a>, <a href="https://extension.umn.edu/vegetables/growing-basil">“Growing basil”</a>, <a href="https://extension.umn.edu/vegetables/growing-parsley">“Growing parsley”</a>, <a href="https://extension.umn.edu/vegetables/growing-cucumbers">“Growing cucumbers”</a>, <a href="https://extension.umn.edu/vegetables/growing-lettuce-endive-and-radicchio">“Growing lettuce”</a>, <a href="https://extension.umn.edu/vegetables/growing-tomatoes">“Growing tomatoes”</a>, and <a href="https://extension.umn.edu/planting-and-growing-guides/starting-seeds-indoors">“Starting seeds indoors”</a>. Frost dates: <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals">NOAA NCEI U.S. Climate Normals 1991–2020</a>. More detail is in <a href="../SOURCES.md">SOURCES.md</a>.</p>
+    </section>
+    <nav class="tool-links" aria-label="Free garden tools">
+      <h2>Free garden tools</h2>
+      <ul>
+        <li><a href="/charts/what-to-plant.html">What to plant this week</a></li>
+        <li><a href="/tools/frost-dates.html">Frost dates by ZIP code</a></li>
+        <li><a href="/tools/seed-starting.html">When to start seeds indoors</a></li>
+        <li><a href="/tools/soil-calculator.html">Soil calculator</a></li>
+        <li><a href="/charts/square-foot-spacing.html">Square-foot spacing</a></li>
+        <li><a href="/charts/companions.html">Companions</a></li>
+        <li><a href="/charts/monthly-tasks.html">Monthly to-dos</a></li>
+        <li><a href="/plan.html">Planner</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-brand"><strong>Bloom &amp; Bed Garden</strong><span>A free garden bed planner, with planting dates from extension guides and NOAA normals.</span></div>
+    <nav class="nav" aria-label="Footer">
+      <a href="../zones/">Zones</a>
+      <a href="../plants/">Plants</a>
+      <a href="../about.html">About</a>
+      <a href="../plus.html">Plus</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="/supplies.html">Supplies</a>
+      <a href="../disclosure.html">Disclosure</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../contact.html">Contact</a>
+      <a href="https://bloomandbedgarden.beehiiv.com/subscribe" target="_blank" rel="noopener">Garden notes</a>
+      <a href="https://www.pinterest.com/bloomandbedgarden/" target="_blank" rel="noopener">Pinterest</a>
+    </nav>
+  </footer>
+  <script src="../js/affiliate-config.js"></script>
+  <script src="../js/affiliate.js"></script>
+  <script src="../data/charts/lookup.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/seed-starting.js"></script>
+  <script>
+    (function () {
+      var lookup = window.YardLookup;
+      var zipEl = document.getElementById('zip');
+      var status = document.getElementById('status');
+      var results = document.getElementById('results');
+      var rowsEl = document.getElementById('seedRows');
+      var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+      function fmt(d, withYear) {
+        return MONTHS[d.getMonth()] + ' ' + d.getDate() + (withYear ? ', ' + d.getFullYear() : '');
+      }
+      function range(a, b) {
+        if (a.getTime() === b.getTime()) return fmt(a);
+        var sameYear = a.getFullYear() === b.getFullYear();
+        return fmt(a, !sameYear || a.getFullYear() !== b.getFullYear()) + ' – ' + fmt(b);
+      }
+      function dayOnly(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+
+      function render(place, frost, year, today) {
+        var rows = window.SeedStarting.schedule(frost, today);
+        rowsEl.innerHTML = rows.map(function (r) {
+          var c = r.crop;
+          var name = c.page ? '<a href="' + esc(c.page) + '">' + esc(c.name) + '</a>' : esc(c.name);
+          if (c.note) name += '<br><span class="muted seed-crop-note">' + esc(c.note) + '</span>';
+          return '<tr class="seed-row seed-' + r.status.key + '"><th scope="row">' + name + '</th><td>' + esc(range(r.startFrom, r.startTo)) +
+            '</td><td>' + esc(range(r.outFrom, r.outTo)) + '</td><td><span class="seed-badge ' + r.status.key + '">' + esc(r.status.label) + '</span></td></tr>';
+        }).join('');
+        document.getElementById('resultsTitle').textContent = 'Indoor seed-starting dates for ' + year + ', ZIP ' + place.zip;
+        document.getElementById('lastDate').textContent = fmt(frost) + ', ' + year;
+        document.getElementById('placeNote').textContent = YardCharts.placeText(place);
+        document.getElementById('todayNote').textContent = 'Status is based on today, ' + fmt(today, true) + '.';
+        var q = '?zip=' + encodeURIComponent(place.zip);
+        document.getElementById('frostLink').href = 'frost-dates.html' + q;
+        document.getElementById('calLink').href = '../charts/planting-calendar.html' + q;
+        results.hidden = false;
+      }
+
+      function lookupZip(raw) {
+        var zip = String(raw || '').replace(/\D/g, '');
+        if (zip.length === 4) zip = '0' + zip;
+        zipEl.value = zip;
+        if (zip.length !== 5) {
+          status.textContent = 'Enter a 5-digit US ZIP code.';
+          results.hidden = true;
+          return;
+        }
+        var place = YardCharts.zipPlace(lookup, zip);
+        if (!place) {
+          status.textContent = 'That ZIP is not in the 2023 USDA ZIP listing used here.';
+          results.hidden = true;
+          return;
+        }
+        if (!place.last) {
+          status.textContent = 'No NOAA frost date was found near that ZIP, so indoor start dates cannot be counted for it.';
+          results.hidden = true;
+          return;
+        }
+        status.textContent = '';
+        var today = dayOnly(new Date());
+        var year = YardCharts.planYear(today);
+        var frost = new Date(year, Number(place.last.slice(0, 2)) - 1, Number(place.last.slice(2)));
+        render(place, frost, year, today);
+        try {
+          var saved = JSON.parse(localStorage.getItem('yardgrid-zone') || 'null') || {};
+          if (saved.zip !== place.zip) {
+            localStorage.setItem('yardgrid-zone', JSON.stringify({
+              zone: place.zone, zip: place.zip, frost: YardCharts.iso(place.last, year),
+              first: place.first ? YardCharts.iso(place.first, year) : '', station: place.station || '',
+              stationName: place.stationName || '', km: place.km == null ? '' : place.km, basis: place.basis, n: 0
+            }));
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById('seedForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        lookupZip(zipEl.value);
+      });
+      document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+
+      var q = new URLSearchParams(location.search);
+      if (q.get('zip')) lookupZip(q.get('zip'));
+      else {
+        var saved = null;
+        try { saved = JSON.parse(localStorage.getItem('yardgrid-zone') || 'null'); } catch (e) {}
+        if (saved && saved.zip) {
+          zipEl.value = saved.zip;
+          lookupZip(saved.zip);
+        }
+      }
+    })();
+  </script>
+  <script src="../js/account.js"></script>
+</body>
+</html>

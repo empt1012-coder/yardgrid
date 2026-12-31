@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="5aUDvTAJZvLllM0J9P71zy-qEro_l_k9VWzHumEw2vs" />
-  <title>Last frost date by ZIP code for 2027 spring planting</title>
-  <meta name="description" content="Find last frost dates by ZIP code and first fall frost dates from NOAA averages. Free lookup for planning your 2027 garden and growing season.">
+  <title>Last frost date by ZIP code: spring and fall frost dates</title>
+  <meta name="description" content="Find last frost dates by ZIP code, plus the first fall frost and growing season length, from NOAA 1991–2020 averages. Free, and a start for planning seeds.">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/site.css">
   <link rel="canonical" href="https://bloomandbedgarden.com/tools/frost-dates.html">
@@ -27,7 +27,7 @@
   </header>
   <main class="wrap">
     <h1>Last frost date by ZIP code</h1>
-    <p class="lede">Enter a US ZIP code to get the average last spring frost date, the first fall 32°F date, and the days between them. The figures are NOAA 1991–2020 normals, not a forecast for 2027.</p>
+    <p class="lede">Your last frost date by ZIP code is the average date of the last spring freeze for your area, and this free lookup shows it along with the first fall frost and the days between them. The figures are NOAA 1991–2020 normals, not a forecast for 2027.</p>
 
     <form class="row" id="frostForm">
       <label>ZIP code <input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="10001" required></label>
@@ -45,6 +45,7 @@
       <p class="muted" id="caveat">These are NOAA 1991–2020 50% probability dates for 32°F. In about half of those years, the last spring 32°F reading came later than the spring date shown, or the first fall 32°F reading came earlier than the fall date. They are long-run averages, not a forecast for this year. Soil temperature is a better planting signal when you have it.</p>
       <p class="frost-actions">
         <a class="btn" id="weekLink" href="../charts/what-to-plant.html">What to plant this week</a>
+        <a class="btn secondary" id="seedLink" href="seed-starting.html">When to start seeds indoors</a>
         <a class="btn secondary" id="calLink" href="../charts/planting-calendar.html">Planting calendar</a>
         <a class="btn secondary" id="planLink" href="../plan.html">Plan this bed</a>
       </p>
@@ -69,7 +70,16 @@
       <h2>Plan your 2027 beds in January and February</h2>
       <p>Use the last spring date to count backward for starting seeds indoors and forward for setting plants out. Colorado State University Extension says hardy crops such as peas, spinach, lettuce, and radishes can go out as early as 2 to 4 weeks before the average last frost. Very tender crops such as tomatoes, peppers, and eggplant typically wait 2 or more weeks after it. Check the forecast and soil temperature before planting. (<a href="https://extension.colostate.edu/resource/vegetable-planting-guide/">CSU GardenNotes #720</a>)</p>
       <p>The first fall date is also a historical average. The growing season shown above is the number of days between the two average dates. See <a href="../charts/monthly/january.html">January garden tasks by zone</a> and <a href="../charts/monthly/february.html">February garden tasks by zone</a> for winter planning.</p>
-      <p>Once you know the timing, <a href="../guides/raised-bed.html">plan a raised bed layout</a>, <a href="../plan.html">place plants in the garden planner</a>, and use the <a href="../tools/soil-calculator.html">raised bed soil calculator</a> to work out how much soil a new bed needs.</p>
+      <p>To turn the frost date into sowing dates, use <a href="seed-starting.html">when to start seeds indoors by ZIP code</a> or the <a href="../charts/planting-calendar.html">planting calendar by zone</a>. Once you know the timing, <a href="../guides/raised-bed.html">plan a raised bed layout</a>, <a href="../plan.html">place plants in the garden planner</a>, and use the <a href="../tools/soil-calculator.html">raised bed soil calculator</a> to work out how much soil a new bed needs.</p>
+      <h2>Frost date questions</h2>
+      <h3>How do I find my last frost date by ZIP code?</h3>
+      <p>Enter your 5-digit ZIP code above. The tool finds the nearest NOAA station with frost dates within 80 km of the ZIP and shows its average last spring 32°F date, first fall 32°F date, and growing season.</p>
+      <h3>Is the last frost date the same as my USDA zone?</h3>
+      <p>No. A USDA zone is a band based on the average coldest winter night, while the last frost date is a spring date. Two places in the same zone can have different frost dates, so a ZIP code gives a closer answer than a zone.</p>
+      <h3>When can I plant after the last frost date?</h3>
+      <p>It depends on the crop. Colorado State University Extension says hardy crops such as lettuce and peas can go out 2 to 4 weeks before the average last frost, while very tender crops such as tomatoes and peppers typically wait 2 or more weeks after it.</p>
+      <h3>Can I count on the last frost date?</h3>
+      <p>Not exactly. It is a 50% average, so in about half of years the last spring frost comes later. Check the forecast before planting tender crops.</p>
       <p class="muted source">Sources: <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals">NOAA NCEI U.S. Climate Normals 1991–2020</a>, last spring and first fall 32°F dates at 50% probability; <a href="https://prism.oregonstate.edu/phzm">2023 USDA Plant Hardiness Zone Map ZIP listings</a> (PRISM Group, Oregon State University). Census 2024 ZCTA points place each ZIP. More detail is in <a href="../SOURCES.md">SOURCES.md</a>.</p>
     </section>
     <nav class="tool-links" aria-label="Free garden tools">
@@ -77,6 +87,7 @@
       <ul>
         <li><a href="/charts/what-to-plant.html">What to plant this week</a></li>
         <li><a href="/tools/frost-dates.html">Frost dates by ZIP code</a></li>
+        <li><a href="/tools/seed-starting.html">When to start seeds indoors</a></li>
         <li><a href="/tools/soil-calculator.html">Soil calculator</a></li>
         <li><a href="/charts/square-foot-spacing.html">Square-foot spacing</a></li>
         <li><a href="/charts/companions.html">Companions</a></li>
@@ -148,6 +159,7 @@
         var q = '?zip=' + encodeURIComponent(place.zip);
         weekLink.href = '../charts/what-to-plant.html' + q;
         calLink.href = '../charts/planting-calendar.html' + q;
+        document.getElementById('seedLink').href = 'seed-starting.html' + q;
         var year = YardCharts.planYear();
         if (place.last) {
           var span = YardCharts.frostSpan(place.last, place.first);
