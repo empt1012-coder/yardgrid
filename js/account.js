@@ -13,7 +13,7 @@
   }
   function isPlusPage() {
     var path = location.pathname || '';
-    return /(?:^|\/)plus\.html$/.test(path);
+    return /(?:^|\/)plus(?:\.html)?\/?$/.test(path);
   }
   function auth() {
     try { return JSON.parse(localStorage.getItem(TOKEN) || 'null'); }
