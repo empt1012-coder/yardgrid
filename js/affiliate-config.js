@@ -91,7 +91,8 @@
         },
         "growLight": {
           "query": "LED grow lights for seedlings",
-          "label": "Grow lights for seedlings"
+          "label": "LED shop or grow light",
+          "linkName": "LED shop and grow lights"
         },
         "thermometer": {
           "query": "soil thermometer",
@@ -332,6 +333,70 @@
         "seed-marigold": {
           "query": "marigold seeds",
           "label": "marigold seeds"
+        },
+        "basicTrays": {
+          "query": "basic 72-cell seed starting trays without dome",
+          "label": "Basic 72-cell seed trays"
+        },
+        "domeTrays": {
+          "query": "seed starting trays with humidity dome and base",
+          "label": "Seed tray with humidity dome"
+        },
+        "fertilizer": {
+          "query": "organic granular vegetable garden fertilizer",
+          "label": "Organic granular vegetable fertilizer"
+        },
+        "castings": {
+          "query": "worm castings for garden",
+          "label": "Worm castings"
+        },
+        "cedarKit": {
+          "query": "cedar raised garden bed kit 4x8",
+          "label": "Cedar raised bed kit, 4 × 8 feet"
+        },
+        "metalBed": {
+          "query": "galvanized metal raised garden bed",
+          "label": "Galvanized metal raised bed"
+        },
+        "hardwareCloth": {
+          "query": "hardware cloth raised garden bed bottom",
+          "label": "Hardware cloth for the bottom of a bed"
+        },
+        "transplanter": {
+          "query": "narrow garden transplanter hand trowel",
+          "label": "Hand transplanter"
+        },
+        "pruningSnips": {
+          "query": "garden pruning snips",
+          "label": "Pruning snips"
+        },
+        "hoseTimer": {
+          "query": "outdoor hose timer",
+          "label": "Hose timer"
+        },
+        "wateringWand": {
+          "query": "garden watering wand gentle shower",
+          "label": "Watering wand"
+        },
+        "rainGauge": {
+          "query": "outdoor rain gauge",
+          "label": "Rain gauge"
+        },
+        "hoseNozzle": {
+          "query": "adjustable garden hose nozzle",
+          "label": "Adjustable hose nozzle"
+        },
+        "frostHoops": {
+          "query": "frost cloth garden hoops kit",
+          "label": "Frost cloth with hoops"
+        },
+        "vegTrellis": {
+          "query": "cucumber pea vegetable trellis",
+          "label": "Cucumber and pea trellis"
+        },
+        "weedBarrier": {
+          "query": "permeable landscape fabric garden weed barrier",
+          "label": "Permeable weed barrier fabric"
         }
       },
       "placements": {
@@ -349,7 +414,7 @@
           ]
         },
         "planner": {
-          "gear": "/guides/garden-gear.html#beds",
+          "gear": "/supplies.html#raised-beds",
           "items": [
             {
               "product": "bedKit",
@@ -366,7 +431,7 @@
           ]
         },
         "frostDates": {
-          "gear": "/guides/garden-gear.html#seed-starting",
+          "gear": "/supplies.html#seed-starting",
           "items": [
             {
               "product": "trays",
@@ -384,6 +449,7 @@
         },
         "raisedBedGuide": {
           "layout": "materials",
+          "supplies": "/supplies.html#raised-beds",
           "items": [
             {
               "product": "lumber",
@@ -400,7 +466,7 @@
           ]
         },
         "frostGuide": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "thermometer",
@@ -417,7 +483,7 @@
           ]
         },
         "spacingGuide": {
-          "gear": "/guides/garden-gear.html#beds",
+          "gear": "/supplies.html#raised-beds",
           "items": [
             {
               "product": "tape",
@@ -434,7 +500,7 @@
           ]
         },
         "january": {
-          "gear": "/guides/garden-gear.html#seed-starting",
+          "gear": "/supplies.html#seed-starting",
           "items": [
             {
               "product": "trays",
@@ -455,7 +521,7 @@
           ]
         },
         "february": {
-          "gear": "/guides/garden-gear.html#soil",
+          "gear": "/supplies.html#soil",
           "items": [
             {
               "product": "trays",
@@ -476,7 +542,7 @@
           ]
         },
         "december": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "frostCover",
@@ -493,7 +559,7 @@
           ]
         },
         "monthlyTasks": {
-          "gear": "/guides/garden-gear.html#soil",
+          "gear": "/supplies.html#soil",
           "items": [
             {
               "product": "soilTest",
@@ -510,7 +576,7 @@
           ]
         },
         "plantingCalendar": {
-          "gear": "/guides/garden-gear.html#seed-starting",
+          "gear": "/supplies.html#seed-starting",
           "items": [
             {
               "product": "labels",
@@ -527,7 +593,7 @@
           ]
         },
         "spacingChart": {
-          "gear": "/guides/garden-gear.html#beds",
+          "gear": "/supplies.html#raised-beds",
           "items": [
             {
               "product": "grid",
@@ -544,7 +610,7 @@
           ]
         },
         "cutFlowers": {
-          "gear": "/guides/garden-gear.html#hand-tools",
+          "gear": "/supplies.html#hand-tools",
           "items": [
             {
               "product": "bulbPlanter",
@@ -561,7 +627,7 @@
           ]
         },
         "checklist": {
-          "gear": "/guides/garden-gear.html#hand-tools",
+          "gear": "/supplies.html#hand-tools",
           "items": [
             {
               "product": "trowel",
@@ -578,7 +644,7 @@
           ]
         },
         "plant-tomato": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "trays",
@@ -591,7 +657,7 @@
           ]
         },
         "plant-cucumber": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "cucumberTrellis",
@@ -604,7 +670,7 @@
           ]
         },
         "plant-pea": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "peaTrellis",
@@ -617,7 +683,7 @@
           ]
         },
         "plant-broccoli": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "trays",
@@ -634,7 +700,7 @@
           ]
         },
         "plant-cabbage": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "trays",
@@ -651,7 +717,7 @@
           ]
         },
         "plant-kale": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "rowCover",
@@ -664,7 +730,7 @@
           ]
         },
         "plant-kohlrabi": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "rowCover",
@@ -677,7 +743,7 @@
           ]
         },
         "plant-mustard": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "rowCover",
@@ -690,7 +756,7 @@
           ]
         },
         "plant-turnip": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "rowCover",
@@ -703,7 +769,7 @@
           ]
         },
         "plant-pepper": {
-          "gear": "/guides/garden-gear.html#seed-starting",
+          "gear": "/supplies.html#seed-starting",
           "items": [
             {
               "product": "trays",
@@ -720,7 +786,7 @@
           ]
         },
         "plant-eggplant": {
-          "gear": "/guides/garden-gear.html#seed-starting",
+          "gear": "/supplies.html#seed-starting",
           "items": [
             {
               "product": "trays",
@@ -737,7 +803,7 @@
           ]
         },
         "plant-leek": {
-          "gear": "/guides/garden-gear.html#seed-starting",
+          "gear": "/supplies.html#seed-starting",
           "items": [
             {
               "product": "trays",
@@ -750,7 +816,7 @@
           ]
         },
         "plant-carrot": {
-          "gear": "/guides/garden-gear.html#hand-tools",
+          "gear": "/supplies.html#hand-tools",
           "items": [
             {
               "product": "fork",
@@ -763,7 +829,7 @@
           ]
         },
         "plant-parsnip": {
-          "gear": "/guides/garden-gear.html#hand-tools",
+          "gear": "/supplies.html#hand-tools",
           "items": [
             {
               "product": "fork",
@@ -776,7 +842,7 @@
           ]
         },
         "plant-lettuce": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "wateringCan",
@@ -789,7 +855,7 @@
           ]
         },
         "plant-spinach": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "wateringCan",
@@ -802,7 +868,7 @@
           ]
         },
         "plant-bean": {
-          "gear": "/guides/garden-gear.html#hand-tools",
+          "gear": "/supplies.html#hand-tools",
           "items": [
             {
               "product": "thermometer",
@@ -815,7 +881,7 @@
           ]
         },
         "plant-potato": {
-          "gear": "/guides/garden-gear.html#hand-tools",
+          "gear": "/supplies.html#hand-tools",
           "items": [
             {
               "product": "growBag",
@@ -828,7 +894,7 @@
           ]
         },
         "plant-garlic": {
-          "gear": "/guides/garden-gear.html#hand-tools",
+          "gear": "/supplies.html#hand-tools",
           "items": [
             {
               "product": "trowel",
@@ -841,7 +907,7 @@
           ]
         },
         "plant-onion": {
-          "gear": "/guides/garden-gear.html#hand-tools",
+          "gear": "/supplies.html#hand-tools",
           "items": [
             {
               "product": "trays",
@@ -854,7 +920,7 @@
           ]
         },
         "plant-squash": {
-          "gear": "/guides/garden-gear.html#watering",
+          "gear": "/supplies.html#watering",
           "items": [
             {
               "product": "compost",
@@ -867,7 +933,7 @@
           ]
         },
         "plant-wintersquash": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "sturdyTrellis",
@@ -884,7 +950,7 @@
           ]
         },
         "plant-cantaloupe": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "sturdyTrellis",
@@ -901,7 +967,7 @@
           ]
         },
         "plant-watermelon": {
-          "gear": "/guides/garden-gear.html#protection",
+          "gear": "/supplies.html#protection",
           "items": [
             {
               "product": "sturdyTrellis",
@@ -918,7 +984,7 @@
           ]
         },
         "plant-basil": {
-          "gear": "/guides/garden-gear.html#hand-tools",
+          "gear": "/supplies.html#hand-tools",
           "items": [
             {
               "product": "pot",
@@ -931,7 +997,7 @@
           ]
         },
         "plant-marigold": {
-          "gear": "/guides/garden-gear.html#seed-starting",
+          "gear": "/supplies.html#seed-starting",
           "items": [
             {
               "product": "trays",
@@ -943,140 +1009,163 @@
             }
           ]
         },
-        "gear-seed-starting": {
+        "supplies-seed-starting": {
+          "layout": "supplies",
           "items": [
             {
-              "product": "trays",
-              "why": "Divides seedlings into separate cells, which makes transplanting easier.",
-              "heading": "Sowing seeds indoors"
+              "product": "seedsNow",
+              "why": "Choose seeds for the crops and spacing in your plan. Indoor and direct-sown crops have different start dates, so check the packet before sowing."
             },
             {
-              "product": "seedMix",
-              "why": "Provides a fine, light mix for sowing in any clean container that drains."
+              "product": "basicTrays",
+              "why": "Plain cell inserts without a dome. A lower-cost choice if you are starting many small seedlings and have a separate tray to catch water."
+            },
+            {
+              "product": "domeTrays",
+              "why": "A step up from basic inserts, usually with a matching base. Best if you want to keep newly sown seeds moist; take the dome off once most of them sprout."
             },
             {
               "product": "heatMat",
-              "why": "Warms the mix for seeds such as peppers and eggplant; it is optional for many cool-season crops.",
-              "heading": "Warmth and light"
+              "why": "Goes under a tray to warm the mix. Most useful for peppers and eggplant in a cool room; lettuce and many other cool-season crops usually start without one."
             },
             {
               "product": "growLight",
-              "why": "Lights seedlings when a window does not provide enough light."
-            }
-          ],
-          "gearSection": true
-        },
-        "gear-soil": {
-          "items": [
-            {
-              "product": "soilTest",
-              "why": "Gives a basic reading before you decide whether to add amendments.",
-              "heading": "Checking existing soil"
+              "why": "An LED shop light or grow light helps when a windowsill is dim. Adjust its height as seedlings grow so they stay sturdy instead of stretching."
             },
             {
+              "product": "seedMix",
+              "why": "A finer, lighter mix than outdoor garden soil. Best for filling small cells and seedling pots, where coarse soil can make thin roots struggle."
+            },
+            {
+              "product": "labels",
+              "why": "Write the crop, variety, and sowing date on each one. Helpful when several trays of young seedlings look alike."
+            }
+          ]
+        },
+        "supplies-soil": {
+          "layout": "supplies",
+          "items": [
+            {
               "product": "soil",
-              "why": "Fills a small raised bed or replaces soil that has settled.",
-              "heading": "Filling or topping up a bed"
+              "why": "Sold in ready-blended bags for filling a new bed or topping up one that has settled. Best when you want to add a known amount at a time."
             },
             {
               "product": "compost",
-              "why": "Adds organic matter to a soil mix."
+              "why": "Spread a layer over established beds between seasons to add organic matter. A practical choice for a yearly top-up without replacing the whole bed."
+            },
+            {
+              "product": "soilTest",
+              "why": "Gives a rough reading of pH and some nutrients before you buy fertilizer. For a more complete report, your local extension office may offer lab testing."
+            },
+            {
+              "product": "fertilizer",
+              "why": "A gentle option to mix into vegetable beds when plants need extra nutrients. Follow the package directions and use what your soil test tells you."
+            },
+            {
+              "product": "castings",
+              "why": "Mix a small handful into planting holes or scratch some into the surface. Best for containers and small beds where you only need a little amendment."
             }
-          ],
-          "gearSection": true
+          ]
         },
-        "gear-beds": {
+        "supplies-raised-beds": {
+          "layout": "supplies",
           "items": [
             {
-              "product": "bedKit",
-              "why": "Comes as a set sized for a particular bed.",
-              "heading": "Making a new bed"
+              "product": "cedarKit",
+              "why": "A ready-cut wooden frame for a common bed size. Best if you want to assemble a bed without measuring and cutting boards; compare the actual dimensions with your plan."
+            },
+            {
+              "product": "metalBed",
+              "why": "A panel-and-bolt bed that does not rot like wood. Suits a taller bed or a spot where you want the frame to stay in place for many seasons."
             },
             {
               "product": "brackets",
-              "why": "Joins boards if you build a bed in your own size."
+              "why": "Join your own boards at the corners, so you can build a bed to fit an unusual space. Check which board thickness the brackets accept."
             },
             {
-              "product": "grid",
-              "why": "Divides a 4 × 4 foot bed into squares; string laid across the bed does the same job.",
-              "heading": "Laying out the squares"
+              "product": "hardwareCloth",
+              "why": "Attach this wire mesh across the bottom before filling. Best where voles or gophers dig into beds; water and roots can still pass through."
+            },
+            {
+              "product": "weedBarrier",
+              "why": "Lay a permeable landscape fabric under a bed to slow weeds coming up from below. Plain cardboard is another option if you have some on hand."
             }
-          ],
-          "gearSection": true
+          ]
         },
-        "gear-protection": {
-          "items": [
-            {
-              "product": "rowCover",
-              "why": "Keeps many insects off crops such as broccoli and cabbage when the edges are secured.",
-              "heading": "Covering plants"
-            },
-            {
-              "product": "frostCover",
-              "why": "Provides light protection against a cold night."
-            },
-            {
-              "product": "hoops",
-              "why": "Keeps netting or fabric off the leaves.",
-              "heading": "Holding a cover"
-            },
-            {
-              "product": "tomatoCage",
-              "why": "Supports tomato plants if installed at planting time.",
-              "heading": "Supporting climbing and tall crops"
-            },
-            {
-              "product": "sturdyTrellis",
-              "why": "Lets peas, beans, cucumbers, and other vines grow upward; check that it can carry the crop."
-            }
-          ],
-          "gearSection": true
-        },
-        "gear-watering": {
-          "items": [
-            {
-              "product": "soaker",
-              "why": "Delivers water slowly along a bed.",
-              "heading": "Watering beds"
-            },
-            {
-              "product": "wateringCan",
-              "why": "Suits seedlings, pots, and small beds."
-            }
-          ],
-          "gearSection": true
-        },
-        "gear-hand-tools": {
+        "supplies-hand-tools": {
+          "layout": "supplies",
           "items": [
             {
               "product": "trowel",
-              "why": "Digs small holes for seedlings and transplants.",
-              "heading": "Planting and digging"
+              "why": "For digging individual planting holes and scooping soil into pots. Best for everyday small jobs in a raised bed."
+            },
+            {
+              "product": "transplanter",
+              "why": "Narrower than a standard trowel, with curved edges that help lift a seedling and its roots. Useful when moving plants from trays into a crowded bed."
             },
             {
               "product": "fork",
-              "why": "Loosens soil and lifts root crops."
-            },
-            {
-              "product": "weeder",
-              "why": "Removes weeds from between plants.",
-              "heading": "Weeding and harvesting"
-            },
-            {
-              "product": "snips",
-              "why": "Cuts flowers and herbs."
-            },
-            {
-              "product": "thermometer",
-              "why": "Measures soil temperature before sowing or transplanting.",
-              "heading": "Checking when to plant outdoors"
+              "why": "Loosens compacted soil and lifts potatoes or carrots. Best between plantings, when you want to work a wider area without turning all the soil over."
             },
             {
               "product": "gloves",
-              "why": "Keeps soil off your hands during planting and cleanup."
+              "why": "Keeps soil off your hands and gives a better grip on thorny or wet stems. Choose a close fit if you do a lot of delicate planting."
+            },
+            {
+              "product": "pruningSnips",
+              "why": "Small blades for picking herbs and peppers or trimming thin stems. Best for precise cuts; use larger pruners on woody branches."
             }
-          ],
-          "gearSection": true
+          ]
+        },
+        "supplies-watering": {
+          "layout": "supplies",
+          "items": [
+            {
+              "product": "soaker",
+              "why": "Seeps water along its length at soil level. Best left in a long raised bed, under mulch if you like, so fewer leaves get wet."
+            },
+            {
+              "product": "hoseTimer",
+              "why": "Attaches to an outdoor tap and turns the water on and off on a schedule. Helps if you travel or have days when you cannot water."
+            },
+            {
+              "product": "wateringWand",
+              "why": "The long handle reaches the middle of a bed, and a gentle shower setting waters seedlings without washing soil away. Best for watering by hand."
+            },
+            {
+              "product": "rainGauge",
+              "why": "Shows how much rain actually fell in your yard. Use it to decide whether a bed needs extra water that week."
+            },
+            {
+              "product": "hoseNozzle",
+              "why": "Adjusts the flow on a regular hose, from a soft spray for new transplants to a stronger stream for cleaning tools."
+            }
+          ]
+        },
+        "supplies-protection": {
+          "layout": "supplies",
+          "items": [
+            {
+              "product": "frostHoops",
+              "why": "The hoops hold lightweight fabric above the leaves. Best for early seedlings or late-season crops when a light frost is in the forecast."
+            },
+            {
+              "product": "rowCover",
+              "why": "A physical barrier over crops such as broccoli and kale to keep many egg-laying insects away. Works best when the edges are pinned or weighed down."
+            },
+            {
+              "product": "tomatoCage",
+              "why": "Set it around a tomato transplant while the plant is small. Compare cage height and width with the variety you are growing, since larger plants need more support."
+            },
+            {
+              "product": "vegTrellis",
+              "why": "Lets peas and cucumbers climb instead of spreading across the bed. Best for narrow beds; in the northern hemisphere, put it on the north side so it shades fewer plants."
+            },
+            {
+              "product": "stakes",
+              "why": "Tie peppers, sunflowers, or other tall stems loosely to a single stake. A simple choice when only one or two plants need support."
+            }
+          ]
         },
         "frostSecondary": {
           "layout": "secondary",
