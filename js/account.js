@@ -289,7 +289,7 @@
     if (plan === 'month' || plan === 'year') savePendingPlan(plan);
     var chosen = (plan === 'month' || plan === 'year') ? plan : readPendingPlan();
     if (!chosen) return;
-    if (!auth()) { askToSignIn(); return; }
+    /* Pay first: a signed-out visitor goes straight to Stripe Checkout and enters an email there. */
     status('Opening checkout…');
     clearPendingPlan();
     api('/api/checkout', { method: 'POST', headers: authHeaders(true), body: JSON.stringify({ plan: chosen }) })
@@ -328,8 +328,33 @@
     try { sessionStorage.setItem('yardgrid-auth-error', message); } catch (e) {}
     location.replace('/plus.html');
   }
+  /* After a pay-first purchase, Stripe returns to /plus.html?paid=1&session_id=... */
+  function showPaidWelcome() {
+    if (!isPlusPage()) return;
+    var q = new URLSearchParams(location.search);
+    if (q.get('paid') !== '1') return;
+    var box = $('paidWelcome');
+    if (box) box.hidden = false;
+    if (!auth()) {
+      if ($('accountSignedOut')) $('accountSignedOut').hidden = false;
+      if ($('accountMode')) $('accountMode').value = 'create';
+    }
+    var id = q.get('session_id') || '';
+    if (/^cs_[A-Za-z0-9_]{8,250}$/.test(id)) {
+      fetch('/api/checkout-session?session_id=' + encodeURIComponent(id))
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (data && data.email && $('accountEmailInput') && !$('accountEmailInput').value) {
+            $('accountEmailInput').value = data.email;
+          }
+        })
+        .catch(function () {});
+    }
+    if (box && box.scrollIntoView) box.scrollIntoView({ block: 'start' });
+  }
   function wire() {
     showStoredError();
+    showPaidWelcome();
     on('accountForm', 'submit', function (e) {
       e.preventDefault();
       var email = $('accountEmailInput').value.trim();

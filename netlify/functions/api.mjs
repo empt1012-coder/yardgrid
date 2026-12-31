@@ -1,7 +1,8 @@
 import { getStore } from "@netlify/blobs";
 import {
   FILE_CAP, GARDEN_CAP, STORAGE_CAP, checkoutUser, cleanSave, fileHeaders, gardenBytes, imageType, isPlus, json,
-  hasOpenSubscription, newId, ownsSubscription, readUser, subscriptionUpdate, validId, verifyStripe
+  hasOpenSubscription, newId, ownsSubscription, readUser, subscriptionUpdate, validId, verifyStripe,
+  SITE_TAG, emailConfirmed, emailKey, isGuestMeta, normalizeEmail, subKey
 } from "./lib.mjs";
 
 const accounts = () => getStore({ name: "yardgrid-accounts", consistency: "strong" });
@@ -47,6 +48,9 @@ export default async function handler(req) {
 
 async function route(req, parts) {
   if (parts[1] === "stripe-webhook" && req.method === "POST") return await stripeWebhook(req);
+  /* Pay-first checkout: a signed-out visitor can start Plus checkout. A signed-in one keeps the account flow. */
+  if (parts[1] === "checkout" && req.method === "POST" && !req.headers.get("authorization")) return await checkout(req, null);
+  if (parts[1] === "checkout-session" && req.method === "GET") return await checkoutSessionInfo(new URL(req.url));
   if (parts[1] === "share" && parts[2] && req.method === "GET") {
     if (!validId(parts[2])) return json({ error: "That link does not open a garden." }, 404);
     if (parts[3] === "file" && parts[4]) return await shareFile(parts[2], parts[4]);
@@ -69,7 +73,8 @@ async function route(req, parts) {
 export const config = { path: "/api/*" };
 
 async function me(user) {
-  const account = await accountOf(user.id);
+  let account = await accountOf(user.id);
+  account = await claimGuestPlus(user, account);
   return json({
     email: user.email || "",
     plus: isPlus(account),
@@ -89,14 +94,14 @@ async function listGardens(user) {
     });
   }
   items.sort(function (a, b) { return String(b.updated).localeCompare(String(a.updated)); });
-  return json({ gardens: items, plus: isPlus(await accountOf(user.id)) });
+  return json({ gardens: items, plus: isPlus(await claimGuestPlus(user, await accountOf(user.id))) });
 }
 
 async function readGarden(user, id) {
   if (!validId(id)) return json({ error: "That save was not found." }, 404);
   const record = await gardens().get(user.id + "/" + id, { type: "json" });
   if (!record) return json({ error: "That save was not found." }, 404);
-  return json({ garden: publicRecord(record), plus: isPlus(await accountOf(user.id)) });
+  return json({ garden: publicRecord(record), plus: isPlus(await claimGuestPlus(user, await accountOf(user.id))) });
 }
 
 function publicRecord(record) {
@@ -108,7 +113,7 @@ function publicRecord(record) {
 }
 
 async function saveFile(req, user) {
-  const account = await accountOf(user.id);
+  const account = await claimGuestPlus(user, await accountOf(user.id));
   if (!isPlus(account)) return json({ error: "Cloud save is part of Bloom & Bed Plus." }, 403);
   const declared = Number(req.headers.get("content-length") || 0);
   if (declared > FILE_CAP) return json({ error: "That picture is too large to store." }, 413);
@@ -133,7 +138,7 @@ async function readFile(user, fileId) {
 }
 
 async function saveGarden(req, user) {
-  const account = await accountOf(user.id);
+  const account = await claimGuestPlus(user, await accountOf(user.id));
   if (!isPlus(account)) return json({ error: "Cloud save is part of Bloom & Bed Plus. Your browser copy is still here." }, 403);
   const declared = Number(req.headers.get("content-length") || 0);
   if (declared > GARDEN_CAP) return json({ error: "That garden is too large to save. Try removing some pieces." }, 413);
@@ -234,22 +239,34 @@ async function checkout(req, user) {
   if (!key || !price || !stripeKeyOk(key)) {
     return json({ error: "Plus checkout is not turned on yet." }, 503);
   }
-  const account = await accountOf(user.id);
-  if (isPlus(account)) {
+  if (body.plan != null && body.plan !== "month" && body.plan !== "year") {
+    return json({ error: "Choose monthly or yearly Plus." }, 400);
+  }
+  const account = user ? await claimGuestPlus(user, await accountOf(user.id)) : { plus: false };
+  if (user && isPlus(account)) {
     return json({ error: "Bloom & Bed Plus is already on for this account. Use Manage subscription to change it." }, 409);
   }
   const params = new URLSearchParams();
   params.set("mode", "subscription");
   params.set("line_items[0][price]", price);
   params.set("line_items[0][quantity]", "1");
-  params.set("success_url", PUBLIC_SITE + "/plan.html?plus=1");
   params.set("cancel_url", PUBLIC_SITE + "/plus.html");
-  params.set("client_reference_id", user.id);
-  params.set("metadata[userId]", user.id);
-  params.set("subscription_data[metadata][userId]", user.id);
   params.set("automatic_tax[enabled]", "true");
-  if (account.stripeCustomerId) params.set("customer", account.stripeCustomerId);
-  else if (user.email) params.set("customer_email", user.email);
+  if (user) {
+    params.set("success_url", PUBLIC_SITE + "/plan.html?plus=1");
+    params.set("client_reference_id", user.id);
+    params.set("metadata[userId]", user.id);
+    params.set("subscription_data[metadata][userId]", user.id);
+    if (account.stripeCustomerId) params.set("customer", account.stripeCustomerId);
+    else if (user.email) params.set("customer_email", user.email);
+  } else {
+    /* Guest: Stripe Checkout asks for the email. The webhook records Plus by that email. */
+    params.set("success_url", PUBLIC_SITE + "/plus.html?paid=1&session_id={CHECKOUT_SESSION_ID}");
+    params.set("metadata[site]", SITE_TAG);
+    params.set("metadata[guest]", "1");
+    params.set("subscription_data[metadata][site]", SITE_TAG);
+    params.set("subscription_data[metadata][guest]", "1");
+  }
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: { Authorization: "Bearer " + key, "Content-Type": "application/x-www-form-urlencoded" },
@@ -265,7 +282,7 @@ async function checkout(req, user) {
 
 async function portal(user) {
   const key = process.env.STRIPE_SECRET_KEY || "";
-  const account = await accountOf(user.id);
+  const account = await claimGuestPlus(user, await accountOf(user.id));
   if (!key || !stripeKeyOk(key) || !account.stripeCustomerId) {
     return json({ error: "Subscription management is not available yet." }, 503);
   }
@@ -301,7 +318,132 @@ async function stripeWebhook(req) {
   return json({ ok: true });
 }
 
+/* Guest purchases are stored by email (email:<sha256>) and by subscription (sub:<id> -> email key),
+   in the same accounts store. They turn into Plus on an account when someone signs in with that
+   confirmed email. */
+async function guestRecordForSub(subId) {
+  const key = subKey(subId);
+  if (!key) return null;
+  const link = await accounts().get(key, { type: "json" });
+  if (!link || !link.emailKey) return null;
+  const record = await accounts().get(link.emailKey, { type: "json" });
+  return record ? { record: record, emailKey: link.emailKey } : null;
+}
+
+async function saveGuestRecord(emailK, record) {
+  await accounts().setJSON(emailK, record);
+  const sk = subKey(record.subscriptionId);
+  if (sk) await accounts().setJSON(sk, { emailKey: emailK });
+}
+
+async function applyGuestCheckout(session) {
+  if (!session || session.mode !== "subscription") return;
+  if (session.status && session.status !== "complete") return;
+  if (!isGuestMeta(session.metadata)) return;
+  const email = normalizeEmail((session.customer_details && session.customer_details.email) || session.customer_email);
+  const emailK = emailKey(email);
+  if (!emailK) return;
+  const existing = (await accounts().get(emailK, { type: "json" })) || {};
+  /* A second purchase with the same email replaces an ended one, not a running one. */
+  const record = Object.assign({}, existing, {
+    email: email,
+    stripeCustomerId: session.customer || existing.stripeCustomerId || "",
+    subscriptionId: session.subscription || existing.subscriptionId || "",
+    status: "active",
+    plus: true,
+    updated: new Date().toISOString()
+  });
+  if (session.payment_status && session.payment_status === "unpaid") return;
+  await saveGuestRecord(emailK, record);
+  if (record.claimedBy) await syncClaimedAccount(record);
+}
+
+async function applyGuestSubscription(sub) {
+  const found = await guestRecordForSub(sub.id);
+  if (!found) return;
+  const next = subscriptionUpdate(found.record, sub);
+  if (!next) return;
+  next.updated = new Date().toISOString();
+  await accounts().setJSON(found.emailKey, next);
+  if (next.claimedBy) await syncClaimedAccount(next);
+}
+
+async function syncClaimedAccount(record) {
+  const stored = await accounts().get(record.claimedBy, { type: "json" });
+  if (!stored) return;
+  /* A different subscription on the account wins only while it is still running. */
+  if (stored.subscriptionId && stored.subscriptionId !== record.subscriptionId && hasOpenSubscription(stored)) return;
+  await accounts().setJSON(record.claimedBy, Object.assign({}, stored, {
+    stripeCustomerId: record.stripeCustomerId || stored.stripeCustomerId,
+    subscriptionId: record.subscriptionId,
+    status: record.status || "",
+    plusUntil: record.plusUntil || 0,
+    cancelAtPeriodEnd: !!record.cancelAtPeriodEnd,
+    plus: record.plus === true,
+    guestClaimed: true
+  }));
+}
+
+/* Turns a pay-first purchase into Plus on the signed-in account with the same confirmed email. */
+async function claimGuestPlus(user, account) {
+  if (!user || !user.email || !emailConfirmed(user)) return account;
+  const emailK = emailKey(user.email);
+  if (!emailK) return account;
+  const record = await accounts().get(emailK, { type: "json" });
+  if (!record) return account;
+  if (record.claimedBy && record.claimedBy !== user.id) return account;
+  if (account.subscriptionId === record.subscriptionId && record.claimedBy === user.id) {
+    /* Keep the account in step with later changes to the guest subscription. */
+    if (account.guestClaimed && (account.status !== record.status || account.plus !== (record.plus === true))) {
+      const synced = Object.assign({}, account, {
+        status: record.status || "", plusUntil: record.plusUntil || 0,
+        cancelAtPeriodEnd: !!record.cancelAtPeriodEnd, plus: record.plus === true
+      });
+      await accounts().setJSON(user.id, synced);
+      return synced;
+    }
+    return account;
+  }
+  if (isPlus(account)) return account;
+  if (!isPlus(record) && !(record.claimedBy === user.id)) return account;
+  const next = Object.assign({}, account, {
+    stripeCustomerId: record.stripeCustomerId || account.stripeCustomerId,
+    subscriptionId: record.subscriptionId,
+    status: record.status || "",
+    plusUntil: record.plusUntil || 0,
+    cancelAtPeriodEnd: !!record.cancelAtPeriodEnd,
+    plus: record.plus === true,
+    guestClaimed: true
+  });
+  await accounts().setJSON(user.id, next);
+  if (record.claimedBy !== user.id) {
+    record.claimedBy = user.id;
+    await accounts().setJSON(emailK, record);
+  }
+  return next;
+}
+
+/* Success page: the email used at a guest checkout, so the sign-up form can be prefilled.
+   Only returns it for a completed pay-first Bloom & Bed session. */
+async function checkoutSessionInfo(url) {
+  const id = url.searchParams.get("session_id") || "";
+  if (!/^cs_(test_|live_)?[A-Za-z0-9]{8,250}$/.test(id)) return json({ error: "Not found." }, 404);
+  const key = process.env.STRIPE_SECRET_KEY || "";
+  if (!key || !stripeKeyOk(key)) return json({ error: "Not found." }, 404);
+  const res = await fetch("https://api.stripe.com/v1/checkout/sessions/" + encodeURIComponent(id), {
+    headers: { Authorization: "Bearer " + key }
+  });
+  const session = await res.json().catch(function () { return {}; });
+  if (!res.ok || !isGuestMeta(session.metadata) || session.status !== "complete") return json({ error: "Not found." }, 404);
+  const email = normalizeEmail((session.customer_details && session.customer_details.email) || session.customer_email);
+  return json({ email: email, paid: session.payment_status === "paid" || session.payment_status === "no_payment_required" });
+}
+
 async function applyCheckout(session) {
+  if (session && isGuestMeta(session.metadata) && !(session.metadata && session.metadata.userId)) {
+    await applyGuestCheckout(session);
+    return;
+  }
   const userId = checkoutUser(session);
   if (!userId) return;
   const account = await accountOf(userId);
@@ -314,7 +456,10 @@ async function applyCheckout(session) {
 
 async function applySubscription(sub) {
   const userId = sub.metadata && sub.metadata.userId;
-  if (!userId) return;
+  if (!userId) {
+    if (sub.metadata && isGuestMeta(sub.metadata)) await applyGuestSubscription(sub);
+    return;
+  }
   const stored = await accounts().get(userId, { type: "json" });
   /* A deleted account's cancellation event arrives after the record is gone. Do not recreate it. */
   if (!stored && sub.status !== "active" && sub.status !== "trialing") return;
@@ -358,7 +503,7 @@ function validStripeId(id) {
 }
 
 async function deleteAccount(user) {
-  const account = await accountOf(user.id);
+  const account = await claimGuestPlus(user, await accountOf(user.id));
   /* Plus is cancelled first. If that fails, nothing is deleted. */
   if (hasOpenSubscription(account)) {
     const cancelled = await cancelSubscription(user, account);

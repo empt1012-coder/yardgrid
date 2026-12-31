@@ -50,7 +50,11 @@
       </article>
     </div>
     <p>You can cancel anytime from the subscription page Stripe hosts. If Plus ends, saved gardens stay. They can be opened and exported. They are not deleted. New cloud saves wait until Plus is on again.</p>
-    <p class="muted">Payments are taken by Stripe.</p>
+    <p class="muted">Payments are taken by Stripe. You can pay first, then create your account (or sign in) with the same email, and Plus turns on.</p>
+    <div class="card paid-welcome" id="paidWelcome" hidden>
+      <h2>You're in.</h2>
+      <p>Thanks for getting Bloom &amp; Bed Plus. Create your account with the same email you used at checkout, or sign in if you already have one, and your Plus features turn on. We send a confirmation link to that email first.</p>
+    </div>
     <p class="muted" id="accountStatus"></p>
     <div id="accountSignedOut" hidden>
       <form id="accountForm">
@@ -59,7 +63,7 @@
         <label> <select id="accountMode" aria-label="Sign in or create an account"><option value="signin">Sign in</option><option value="create">Create account</option></select></label>
         <button type="submit" class="btn">Continue</button>
       </form>
-      <p class="muted">New here? Choose “Create account” in the list. We email you a confirmation link, and checkout continues after you confirm.</p>
+      <p class="muted">New here? Choose “Create account” in the list and use the same email you used at checkout. Plus turns on once you confirm the email.</p>
     </div>
     <p class="muted"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
   </main>
