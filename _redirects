@@ -4,3 +4,8 @@
 http://bloomandbedgarden.com/*  https://bloomandbedgarden.com/:splat  301!
 http://www.bloomandbedgarden.com/*  https://www.bloomandbedgarden.com/:splat  301!
 http://yardgrid.netlify.app/*  https://yardgrid.netlify.app/:splat  301!
+
+# The old garden gear page was replaced by Recommended Supplies.
+/guides/garden-gear.html  /supplies.html  301
+/guides/garden-gear  /supplies.html  301
+/guides/garden-gear/  /supplies.html  301

@@ -315,6 +315,7 @@ ${jsonld ? '  <script type="application/ld+json">' + JSON.stringify(jsonld).repl
       <a href="/gallery.html">Gallery</a>
       <a href="/charts/planting-calendar.html">Charts</a>
       <a href="/guides/raised-bed.html">Guides</a>
+      <a href="/supplies.html">Supplies</a>
       <a href="/about.html">About</a>
     </nav>
   </header>
@@ -329,7 +330,7 @@ ${toolsBlock()}
       <a href="/plants/">Plants</a>
       <a href="/about.html">About</a>
       <a href="/privacy.html">Privacy</a>
-      <a href="/guides/garden-gear.html">Garden gear</a>
+      <a href="/supplies.html">Supplies</a>
       <a href="/disclosure.html">Disclosure</a>
       <a href="/terms.html">Terms</a>
       <a href="/contact.html">Contact</a>

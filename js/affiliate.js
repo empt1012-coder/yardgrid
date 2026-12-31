@@ -102,6 +102,24 @@
     const p = own.call(amazon.placements, placementId) ? amazon.placements[placementId] : null;
     if (!p) return '';
     if (p.layout) {
+      if (p.layout === 'supplies') {
+        let list = '';
+        (p.items || []).forEach(function (item) {
+          if (item.product === 'seedsNow') {
+            const seedUrl = urlFor('');
+            if (seedUrl) list += '<li class="supply-item"><h3>Seeds</h3><p>' + esc(item.why) + '</p><p>' + seedLinkHtml(seedUrl, 'Browse seeds at Seeds Now') + '</p></li>';
+            return;
+          }
+          const product = own.call(amazon.products, item.product) ? amazon.products[item.product] : null;
+          if (!product || !product.query || !product.label) return;
+          const query = encodeURIComponent(product.query).replace(/%20/g, '+');
+          const url = 'https://www.amazon.com/s?k=' + query + '&tag=' + encodeURIComponent(amazon.tag);
+          const linkName = product.linkName || product.label.charAt(0).toLowerCase() + product.label.slice(1);
+          list += '<li class="supply-item"><h3>' + esc(product.label) + '</h3><p>' + esc(item.why) + '</p><p>' + seedLinkHtml(url, 'View ' + linkName + ' on Amazon') + '</p></li>';
+        });
+        if (!list) return '';
+        return '<p class="amazon-disclosure">Affiliate links: We may earn a commission if you buy through the links in this section.</p><ul class="supply-list">' + list + '</ul>';
+      }
       const customLinks = [];
       (p.items || []).forEach(function (item) {
         const product = own.call(amazon.products, item.product) ? amazon.products[item.product] : null;
@@ -119,16 +137,17 @@
         return '<p>Also on Amazon: ' + customLinks[0].html + '. ' + note + '</p>';
       }
       if (p.layout === 'materials') {
-        return '<p><strong>Materials:</strong> ' + customLinks[0].html + ', ' + customLinks[1].html + ', or ' + customLinks[2].html + '.</p><p class="amazon-disclosure">' + note + '</p>';
+        return '<p><strong>Materials:</strong> ' + customLinks[0].html + ', ' + customLinks[1].html + ', or ' + customLinks[2].html + '.</p><p class="amazon-disclosure">' + note + '</p>' +
+            (p.supplies ? '<p><a href="' + esc(p.supplies) + '">See raised bed supplies</a></p>' : '');
       }
       if (p.layout === 'soil') {
         return '<p class="amazon-primary"><strong>' + customLinks[0].html + '</strong></p><p class="amazon-disclosure">' + note + '</p>' +
-          (customLinks[1] ? '<p>' + esc(customLinks[1].why) + ' ' + customLinks[1].html + '. <a href="/guides/garden-gear.html#soil">See the gear list for this step</a></p>' : '');
+          (customLinks[1] ? '<p>' + esc(customLinks[1].why) + ' ' + customLinks[1].html + '.</p><p><a href="/supplies.html#soil">See soil supplies</a></p>' : '');
       }
       if (p.layout === 'home') {
         return '<p class="amazon-disclosure">' + note + '</p><ul>' + customLinks.map(function (l) {
           return '<li>' + l.html + ': ' + esc(l.why) + '</li>';
-        }).join('') + '</ul><p><a href="/guides/garden-gear.html">See the full garden gear list</a></p>';
+        }).join('') + '</ul><p><a href="/supplies.html">See all recommended supplies</a></p>';
       }
     }
 
@@ -153,7 +172,10 @@
     let heading = '';
     if (p.gear) heading = '<h2>What you&#39;ll need</h2><p class="muted">Optional supplies. Use what you already have, or buy from any shop.</p>';
     heading += '<p class="amazon-disclosure">' + esc(amazon.disclosureText) + ' <a href="' + esc(disclosurePath()) + '">Full disclosure</a>.</p>';
-    if (p.gear) html += '<p><a href="' + esc(p.gear) + '">See the gear list for this step</a></p>';
+    if (p.gear) {
+      const supplyNames = {"seed-starting": "See seed-starting supplies", "soil": "See soil supplies", "raised-beds": "See raised bed supplies", "hand-tools": "See hand tools", "watering": "See watering supplies", "protection": "See plant protection and support supplies"};
+      html += '<p><a href="' + esc(p.gear) + '">' + esc(supplyNames[p.gear.split('#')[1]] || 'See recommended supplies') + '</a></p>';
+    }
     return heading + html;
   }
 

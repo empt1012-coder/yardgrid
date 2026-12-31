@@ -43,7 +43,9 @@ pages.forEach(function (f) {
   assert.ok(!/href="#"/.test(s), rel + ' has no empty # links');
   assert.ok(!/example\.com/.test(s), rel + ' has no placeholder email');
   /* Live partner shop URLs belong in js/affiliate-config.js, not in static HTML. */
-  assert.ok(!/awin1\.com|shareasale\.com|amazon\.com\/.*[?&]tag=/i.test(s), rel + ' has no hard-coded shop tracking links');
+  /* supplies.html alone carries a no-JavaScript fallback, checked against the config in amazon-affiliate.test.js. */
+  const checked = rel === 'supplies.html' ? s.replace(/<div class="supplies-list no-print" data-amazon="supplies-[a-z-]+">[\s\S]*?<\/div>/g, '') : s;
+  assert.ok(!/awin1\.com|shareasale\.com|amazon\.com\/.*[?&]tag=/i.test(checked.replace(/&amp;/g, '&')), rel + ' has no hard-coded shop tracking links');
   assert.ok(!/href="http:\/\//.test(s), rel + ' links use https');
   const re = /(?:href|src|action)="([^"]*)"/g;
   let m;
