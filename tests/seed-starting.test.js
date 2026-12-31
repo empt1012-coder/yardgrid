@@ -35,6 +35,11 @@ assert.ok(html.includes('data/charts/lookup.js') && html.includes('YardCharts.zi
 assert.ok(html.includes('href="/supplies.html#seed-starting"'), 'supplies next step');
 assert.ok(html.indexOf('id="results"') < html.indexOf('id="seedNext"'), 'next step is after the results');
 assert.ok(html.includes('data-seed-topic="indoor"'), 'Seeds Now indoor link');
+assert.strictEqual((html.split('<main')[1].split('</main>')[0].match(/href="[^"]*supplies\.html/g) || []).length, 1, 'one Supplies link in the main content');
+assert.strictEqual((html.match(/data-seed-topic="indoor"/g) || []).length, 1, 'one Seeds Now link');
+assert.ok(/id="seedTable"[\s\S]*?<\/table>\s*<\/div>\s*<div id="seedNext"/.test(html), 'note is directly below the results table');
+assert.ok(html.includes('<div class="card seed-results" id="results" hidden>'), 'results and note start hidden');
+assert.ok(html.includes('Why these dates:') && html.includes('5–7 for tomatoes and 6–8 for peppers'), 'note matches tomato and pepper windows');
 assert.ok(!/amazon/i.test(html.split('<footer')[0]), 'no Amazon links on the seed tool');
 assert.ok(!/plus\.html/i.test(html.split('<footer')[0]), 'no Plus pitch');
 assert.ok(read('sitemap.xml').includes('<loc>https://bloomandbedgarden.com/tools/seed-starting.html</loc>'), 'in sitemap');
