@@ -196,23 +196,155 @@
         "weeder": {
           "query": "hand weeding tool",
           "label": "Hand weeder"
+        },
+        "soilBags": {
+          "query": "raised bed soil mix",
+          "label": "Shop soil bags / compost on Amazon"
+        },
+        "lumber": {
+          "query": "cedar lumber for raised garden beds",
+          "label": "raised bed lumber (Amazon)"
+        },
+        "kitPlain": {
+          "query": "raised garden bed kit",
+          "label": "raised bed kits (Amazon)"
+        },
+        "soilPlain": {
+          "query": "raised bed soil mix",
+          "label": "raised bed soil mix (Amazon)"
+        },
+        "handTools": {
+          "query": "garden hand tools",
+          "label": "Hand tools (Amazon)"
+        },
+        "homeSoil": {
+          "query": "raised bed soil mix",
+          "label": "Soil bags (Amazon)"
+        },
+        "homeTrays": {
+          "query": "seed starting trays",
+          "label": "Seed-starting trays (Amazon)"
+        },
+        "homeTest": {
+          "query": "garden soil test kit",
+          "label": "Soil test kits (Amazon)"
+        },
+        "seed-scallion": {
+          "query": "green onion seeds",
+          "label": "green onion seeds"
+        },
+        "seed-bean": {
+          "query": "bush bean seeds",
+          "label": "bush bean seeds"
+        },
+        "seed-spinach": {
+          "query": "spinach seeds",
+          "label": "spinach seeds"
+        },
+        "seed-garlic": {
+          "query": "garlic bulbs for planting",
+          "label": "garlic bulbs"
+        },
+        "seed-lettuce": {
+          "query": "leaf lettuce seeds",
+          "label": "leaf lettuce seeds"
+        },
+        "seed-chard": {
+          "query": "swiss chard seeds",
+          "label": "swiss chard seeds"
+        },
+        "seed-basil": {
+          "query": "basil seeds",
+          "label": "basil seeds"
+        },
+        "seed-broccoli": {
+          "query": "broccoli seeds",
+          "label": "broccoli seeds"
+        },
+        "seed-cabbage": {
+          "query": "cabbage seeds",
+          "label": "cabbage seeds"
+        },
+        "seed-pepper": {
+          "query": "pepper seeds",
+          "label": "pepper seeds"
+        },
+        "seed-eggplant": {
+          "query": "eggplant seeds",
+          "label": "eggplant seeds"
+        },
+        "seed-tomato": {
+          "query": "tomato seeds",
+          "label": "tomato seeds"
+        },
+        "seed-cucumber": {
+          "query": "cucumber seeds",
+          "label": "cucumber seeds"
+        },
+        "seed-squash": {
+          "query": "summer squash seeds",
+          "label": "summer squash seeds"
+        },
+        "seed-pea": {
+          "query": "pea seeds",
+          "label": "pea seeds"
+        },
+        "seed-kale": {
+          "query": "kale seeds",
+          "label": "kale seeds"
+        },
+        "seed-potato": {
+          "query": "seed potatoes for planting",
+          "label": "seed potatoes"
+        },
+        "seed-onion": {
+          "query": "bulbing onion seeds",
+          "label": "bulbing onion seeds"
+        },
+        "seed-leek": {
+          "query": "leek seeds",
+          "label": "leek seeds"
+        },
+        "seed-turnip": {
+          "query": "turnip seeds",
+          "label": "turnip seeds"
+        },
+        "seed-kohlrabi": {
+          "query": "kohlrabi seeds",
+          "label": "kohlrabi seeds"
+        },
+        "seed-mustard": {
+          "query": "mustard seeds",
+          "label": "mustard seeds"
+        },
+        "seed-wintersquash": {
+          "query": "winter squash seeds",
+          "label": "winter squash seeds"
+        },
+        "seed-cantaloupe": {
+          "query": "cantaloupe seeds",
+          "label": "cantaloupe seeds"
+        },
+        "seed-watermelon": {
+          "query": "watermelon seeds",
+          "label": "watermelon seeds"
+        },
+        "seed-marigold": {
+          "query": "marigold seeds",
+          "label": "marigold seeds"
         }
       },
       "placements": {
         "soilCalculator": {
-          "gear": "/guides/garden-gear.html#soil",
+          "layout": "soil",
           "items": [
             {
-              "product": "soil",
-              "why": "Fills a small raised bed or tops up an existing one. Check the bag size against your calculated volume."
-            },
-            {
-              "product": "compost",
-              "why": "Adds organic matter if you mix your own topsoil and compost."
+              "product": "soilBags",
+              "why": ""
             },
             {
               "product": "soilTest",
-              "why": "Gives a basic reading of existing soil before you add amendments."
+              "why": "For checking an existing bed."
             }
           ]
         },
@@ -251,19 +383,19 @@
           ]
         },
         "raisedBedGuide": {
-          "gear": "/guides/garden-gear.html#beds",
+          "layout": "materials",
           "items": [
             {
-              "product": "bedKit",
-              "why": "A kit is an option if you would rather not cut and join boards yourself."
+              "product": "lumber",
+              "why": ""
             },
             {
-              "product": "brackets",
-              "why": "Connects lumber corners for a bed built to your own dimensions."
+              "product": "kitPlain",
+              "why": ""
             },
             {
-              "product": "soil",
-              "why": "Fills smaller beds; for larger beds, compare the cost of local bulk soil."
+              "product": "soilPlain",
+              "why": ""
             }
           ]
         },
@@ -455,10 +587,6 @@
             {
               "product": "tomatoCage",
               "why": "Supports tomato plants when put in place at planting time."
-            },
-            {
-              "product": "tomatoTrellis",
-              "why": "Another way to support upright tomato plants. Choose either a trellis or a cage."
             }
           ]
         },
@@ -949,6 +1077,337 @@
             }
           ],
           "gearSection": true
+        },
+        "frostSecondary": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "soilTest",
+              "why": "",
+              "label": "garden soil test kit"
+            }
+          ]
+        },
+        "secondary-carrot": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "soilTest",
+              "why": "",
+              "label": "garden soil test kit"
+            }
+          ]
+        },
+        "secondary-radish": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "soilTest",
+              "why": "",
+              "label": "garden soil test kit"
+            }
+          ]
+        },
+        "secondary-scallion": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-scallion",
+              "why": "",
+              "label": "green onion seeds"
+            }
+          ]
+        },
+        "secondary-beet": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "soilTest",
+              "why": "",
+              "label": "garden soil test kit"
+            }
+          ]
+        },
+        "secondary-bean": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-bean",
+              "why": "",
+              "label": "bush bean seeds"
+            }
+          ]
+        },
+        "secondary-spinach": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-spinach",
+              "why": "",
+              "label": "spinach seeds"
+            }
+          ]
+        },
+        "secondary-garlic": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-garlic",
+              "why": "",
+              "label": "garlic bulbs"
+            }
+          ]
+        },
+        "secondary-lettuce": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-lettuce",
+              "why": "",
+              "label": "leaf lettuce seeds"
+            }
+          ]
+        },
+        "secondary-chard": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-chard",
+              "why": "",
+              "label": "swiss chard seeds"
+            }
+          ]
+        },
+        "secondary-basil": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-basil",
+              "why": "",
+              "label": "basil seeds"
+            }
+          ]
+        },
+        "secondary-broccoli": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-broccoli",
+              "why": "",
+              "label": "broccoli seeds"
+            }
+          ]
+        },
+        "secondary-cabbage": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-cabbage",
+              "why": "",
+              "label": "cabbage seeds"
+            }
+          ]
+        },
+        "secondary-pepper": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-pepper",
+              "why": "",
+              "label": "pepper seeds"
+            }
+          ]
+        },
+        "secondary-eggplant": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-eggplant",
+              "why": "",
+              "label": "eggplant seeds"
+            }
+          ]
+        },
+        "secondary-tomato": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-tomato",
+              "why": "",
+              "label": "tomato seeds"
+            }
+          ]
+        },
+        "secondary-cucumber": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-cucumber",
+              "why": "",
+              "label": "cucumber seeds"
+            }
+          ]
+        },
+        "secondary-squash": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-squash",
+              "why": "",
+              "label": "summer squash seeds"
+            }
+          ]
+        },
+        "secondary-pea": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-pea",
+              "why": "",
+              "label": "pea seeds"
+            }
+          ]
+        },
+        "secondary-kale": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-kale",
+              "why": "",
+              "label": "kale seeds"
+            }
+          ]
+        },
+        "secondary-potato": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-potato",
+              "why": "",
+              "label": "seed potatoes"
+            }
+          ]
+        },
+        "secondary-onion": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-onion",
+              "why": "",
+              "label": "bulbing onion seeds"
+            }
+          ]
+        },
+        "secondary-leek": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-leek",
+              "why": "",
+              "label": "leek seeds"
+            }
+          ]
+        },
+        "secondary-turnip": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-turnip",
+              "why": "",
+              "label": "turnip seeds"
+            }
+          ]
+        },
+        "secondary-kohlrabi": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-kohlrabi",
+              "why": "",
+              "label": "kohlrabi seeds"
+            }
+          ]
+        },
+        "secondary-mustard": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-mustard",
+              "why": "",
+              "label": "mustard seeds"
+            }
+          ]
+        },
+        "secondary-parsnip": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "soilTest",
+              "why": "",
+              "label": "garden soil test kit"
+            }
+          ]
+        },
+        "secondary-wintersquash": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-wintersquash",
+              "why": "",
+              "label": "winter squash seeds"
+            }
+          ]
+        },
+        "secondary-cantaloupe": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-cantaloupe",
+              "why": "",
+              "label": "cantaloupe seeds"
+            }
+          ]
+        },
+        "secondary-watermelon": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-watermelon",
+              "why": "",
+              "label": "watermelon seeds"
+            }
+          ]
+        },
+        "secondary-marigold": {
+          "layout": "secondary",
+          "items": [
+            {
+              "product": "seed-marigold",
+              "why": "",
+              "label": "marigold seeds"
+            }
+          ]
+        },
+        "home": {
+          "layout": "home",
+          "items": [
+            {
+              "product": "homeSoil",
+              "why": "Fill a small raised bed or top up an existing one."
+            },
+            {
+              "product": "homeTrays",
+              "why": "Start seedlings indoors before spring."
+            },
+            {
+              "product": "handTools",
+              "why": "Basic tools for planting, weeding, and digging."
+            },
+            {
+              "product": "homeTest",
+              "why": "Check existing soil before adding amendments."
+            }
+          ]
         }
       }
     }

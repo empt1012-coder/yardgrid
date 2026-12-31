@@ -101,6 +101,37 @@
     const own = Object.prototype.hasOwnProperty;
     const p = own.call(amazon.placements, placementId) ? amazon.placements[placementId] : null;
     if (!p) return '';
+    if (p.layout) {
+      const customLinks = [];
+      (p.items || []).forEach(function (item) {
+        const product = own.call(amazon.products, item.product) ? amazon.products[item.product] : null;
+        if (!product || !product.query || !product.label) return;
+        const query = encodeURIComponent(product.query).replace(/%20/g, '+');
+        const url = 'https://www.amazon.com/s?k=' + query + '&tag=' + encodeURIComponent(amazon.tag);
+        let label = product.label;
+        if (p.layout === 'secondary') label = item.label || product.label;
+        else if (p.layout === 'soil' && item.product === 'soilTest') label = product.label + ' (Amazon)';
+        customLinks.push({ html: seedLinkHtml(url, label), why: item.why || '' });
+      });
+      if (!customLinks.length) return '';
+      const note = esc(amazon.disclosureText) + ' <a href="' + esc(disclosurePath()) + '">Full disclosure</a>.';
+      if (p.layout === 'secondary') {
+        return '<p>Also on Amazon: ' + customLinks[0].html + '. ' + note + '</p>';
+      }
+      if (p.layout === 'materials') {
+        return '<p><strong>Materials:</strong> ' + customLinks[0].html + ', ' + customLinks[1].html + ', or ' + customLinks[2].html + '.</p><p class="amazon-disclosure">' + note + '</p>';
+      }
+      if (p.layout === 'soil') {
+        return '<p class="amazon-primary"><strong>' + customLinks[0].html + '</strong></p><p class="amazon-disclosure">' + note + '</p>' +
+          (customLinks[1] ? '<p>' + esc(customLinks[1].why) + ' ' + customLinks[1].html + '. <a href="/guides/garden-gear.html#soil">See the gear list for this step</a></p>' : '');
+      }
+      if (p.layout === 'home') {
+        return '<p class="amazon-disclosure">' + note + '</p><ul>' + customLinks.map(function (l) {
+          return '<li>' + l.html + ': ' + esc(l.why) + '</li>';
+        }).join('') + '</ul><p><a href="/guides/garden-gear.html">See the full garden gear list</a></p>';
+      }
+    }
+
     let html = '';
     let count = 0;
     (p.items || []).forEach(function (item) {

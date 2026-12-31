@@ -37,7 +37,7 @@ all.forEach(function (f) {
   const footer = page.match(/<footer[\s\S]*?<\/footer>/);
   if (footer) assert.ok(footer[0].includes('href="/guides/garden-gear.html"'), f + ' footer links to garden gear');
 
-  const tags = page.match(/<(?:section|div) class="amazon-line no-print"[^>]*>/g) || [];
+  const tags = page.match(/<(?:section|div) class="amazon-line [^"]*"[^>]*>/g) || [];
   if (!tags.length) return;
   pageCount++;
   assert.ok(!f.startsWith('printables/'), f + ' printable has no Amazon placement');
@@ -49,7 +49,7 @@ all.forEach(function (f) {
     used.add(id);
     assert.ok(tag.includes(' hidden'), f);
     const at = page.indexOf(tag);
-    if (f.startsWith('guides/') && f !== 'guides/garden-gear.html' || f.startsWith('charts/') && !f.startsWith('charts/monthly/')) {
+    if (f.startsWith('guides/') && f !== 'guides/garden-gear.html' && f !== 'guides/raised-bed.html' || f.startsWith('charts/') && !f.startsWith('charts/monthly/')) {
       assert.ok(at < page.indexOf('<nav class="tool-links"'), f);
       assert.ok(page.slice(at + tag.length).indexOf('<h2>') === -1 || page.slice(at).indexOf('<h2>') >= page.slice(at).indexOf('<nav class="tool-links"'), f + ' follows guide content');
     }
@@ -60,7 +60,14 @@ all.forEach(function (f) {
 
     const rendered = api.amazonHtml(id);
     const d = rendered.indexOf(api.esc(disclosure));
-    assert.ok(d >= 0 && d < rendered.indexOf('https://www.amazon.com'), f + ' disclosure comes first');
+    assert.ok(d >= 0, f + ' has disclosure');
+    if (['soil', 'materials', 'secondary'].includes(p.layout)) {
+      const firstParagraphEnd = rendered.indexOf('</p>');
+      const disclosureEnd = p.layout === 'secondary' ? firstParagraphEnd : rendered.indexOf('</p>', firstParagraphEnd + 4);
+      assert.ok(d < disclosureEnd, f + ' disclosure is beside the link');
+    } else {
+      assert.ok(d < rendered.indexOf('https://www.amazon.com'), f + ' disclosure comes first');
+    }
     assert.ok(rendered.includes('href="/disclosure.html"'), f);
     if (p.gear) {
       assert.ok(rendered.includes("What you&#39;ll need"), f);
@@ -88,9 +95,31 @@ assert.deepStrictEqual(Array.from(used).sort(), Object.keys(amazon.placements).s
 });
 
 const soil = read('tools/soil-calculator.html');
-assert.ok(soil.indexOf('id="soilAmazon"') > soil.indexOf('id="mixRows"'));
-const between = soil.slice(soil.indexOf('id="mixRows"'), soil.indexOf('id="soilAmazon"'));
-assert.ok(between.includes('</table>') && between.includes('</div>'), 'soil supplies are after the whole result');
+const soilBagEnd = soil.indexOf('</table>', soil.indexOf('id="bagRows"')) + '</table>'.length;
+assert.ok(soil.slice(soilBagEnd).trimStart().startsWith('<section class="amazon-line amazon-compact no-print" id="soilAmazon"'), 'soil link is directly under bag counts');
+assert.strictEqual((soil.match(/data-amazon=/g) || []).length, 1, 'soil calculator has one merged supply block');
+assert.ok(api.amazonHtml('soilCalculator').includes('>Shop soil bags / compost on Amazon</a>'));
+
+const raised = read('guides/raised-bed.html');
+const raisedEnd = raised.indexOf('</table>') + '</table>'.length;
+assert.ok(raised.slice(raisedEnd).trimStart().startsWith('<section class="amazon-line amazon-compact no-print" data-amazon="raisedBedGuide"'), 'materials follow the raised bed size table');
+assert.strictEqual((raised.match(/data-amazon=/g) || []).length, 1);
+assert.ok(api.amazonHtml('raisedBedGuide').includes('<strong>Materials:</strong>'));
+
+vm.runInContext(read('js/plants.js'), ctx);
+ctx.YardPlants.list.forEach(function (p) {
+  const page = read('plants/' + p.id + '.html');
+  const id = 'secondary-' + p.id;
+  const at = page.indexOf('data-amazon="' + id + '"');
+  assert.ok(at > page.indexOf('class="seed-line"'), p.id + ' secondary Amazon option follows Seeds Now');
+  assert.strictEqual((page.match(/data-amazon="secondary-/g) || []).length, 1, p.id);
+  assert.ok(api.amazonHtml(id).includes('Also on Amazon: '));
+});
+
+const home = read('index.html');
+assert.ok(home.indexOf('data-amazon="home"') > home.indexOf('<h2 class="section-title">Guides and charts</h2>'));
+assert.strictEqual(amazon.placements.home.items.length, 4);
+assert.ok(api.amazonHtml('home').includes('/guides/garden-gear.html'));
 const plan = read('plan.html');
 assert.ok(plan.indexOf('id="planAmazon"') > plan.indexOf('id="shop"'));
 const frost = read('tools/frost-dates.html');

@@ -803,3 +803,8 @@ button.on { outline: 2px solid var(--green); outline-offset: -1px; background: v
 .amazon-line li { margin: 0.35em 0; }
 #panel-list .amazon-line h2 { font-size: 1.15em; }
 .amazon-line[hidden] { display: none; }
+.amazon-compact { margin: 0.85em 0; border-top: 0; padding-top: 0; }
+.amazon-compact p { margin: 0.35em 0; }
+.amazon-secondary { margin: -0.5em 0 1em; border-top: 0; padding-top: 0; font-size: 0.85em; }
+.amazon-secondary p { margin: 0; }
+.home-supplies { margin-top: 2em; margin-bottom: 2em; }
