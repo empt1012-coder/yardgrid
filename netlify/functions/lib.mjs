@@ -88,9 +88,13 @@ export function hasOpenSubscription(account) {
   if (!account || !account.subscriptionId) return false;
   return account.status === "active" || account.status === "trialing" || account.status === "past_due";
 }
-/* A subscription the API may cancel for this user: created by this site's checkout for this user. */
+/* A subscription the API may cancel for this user: created by this site's checkout for this user,
+   or a pay-first (guest) Plus subscription this account claimed with its verified email. */
 export function ownsSubscription(sub, userId, account) {
-  if (!sub || !userId || !sub.metadata || sub.metadata.userId !== userId) return false;
+  if (!sub || !userId || !sub.metadata) return false;
+  const guestClaim = !sub.metadata.userId && isGuestMeta(sub.metadata) && account && account.guestClaimed === true &&
+    account.subscriptionId === sub.id;
+  if (sub.metadata.userId !== userId && !guestClaim) return false;
   if (account && account.stripeCustomerId && sub.customer && sub.customer !== account.stripeCustomerId) return false;
   return true;
 }
@@ -155,4 +159,33 @@ export function verifyStripe(payload, header, secret) {
 export function gardenBytes(record, fileBytes) {
   const jsonBytes = Buffer.byteLength(JSON.stringify(record || {}), "utf8");
   return jsonBytes + (fileBytes || 0);
+}
+
+/* Pay-first checkout: Bloom & Bed Plus bought before the buyer has an account.
+   These sessions carry metadata.site = SITE_TAG and metadata.guest = "1" and no userId.
+   Circuit & Capital checkouts on the shared Stripe account carry neither, and are ignored. */
+export const SITE_TAG = "bloom-and-bed";
+export function isGuestMeta(meta) {
+  return !!meta && meta.site === SITE_TAG && meta.guest === "1" && !meta.userId;
+}
+export function normalizeEmail(email) {
+  const e = typeof email === "string" ? email.trim().toLowerCase() : "";
+  if (!e || e.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return "";
+  return e;
+}
+export function emailKey(email) {
+  const e = normalizeEmail(email);
+  return e ? "email:" + crypto.createHash("sha256").update(e).digest("hex") : "";
+}
+export function subKey(subId) {
+  return typeof subId === "string" && /^sub_[A-Za-z0-9]{1,250}$/.test(subId) ? "sub:" + subId : "";
+}
+/* Netlify Identity marks a confirmed address with confirmed_at (or email_verified). */
+export function emailConfirmed(user) {
+  if (!user) return false;
+  /* Identity does not sign in an unconfirmed address while autoconfirm is off, so a valid
+     session counts. Only an explicit "not confirmed" marker blocks the claim. */
+  if (user.confirmed_at === null) return false;
+  if (user.user_metadata && user.user_metadata.email_verified === false) return false;
+  return true;
 }
